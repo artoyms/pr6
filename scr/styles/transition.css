@@ -1,0 +1,435 @@
+/* transition.css */
+.page-transition {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: pageEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 80%;
+}
+
+.nav-link.active::after {
+    width: 80%;
+}
+
+/* Улучшенные анимации кнопок */
+.btn, .export-btn, .export-recipes-btn, .chart-tab, .theme-toggle {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transform-origin: center !important;
+}
+
+.btn:hover, .export-btn:hover, .export-recipes-btn:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 
+        0 10px 20px rgba(0, 0, 0, 0.1),
+        0 4px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn:active, .export-btn:active, .export-recipes-btn:active {
+    transform: translateY(-1px) scale(0.98) !important;
+    transition-duration: 0.1s !important;
+}
+
+/* Для outline кнопок */
+.btn-outline:hover {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+/* Анимация иконок в кнопках */
+.btn span, .export-btn span, .export-recipes-btn span {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover span, .export-btn:hover span, .export-recipes-btn:hover span {
+    transform: translateX(3px) scale(1.1);
+}
+
+/* Эффект нажатия */
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.btn:active, .export-btn:active, .export-recipes-btn:active {
+    animation: buttonPress 0.2s ease;
+}
+
+/* Градиентная анимация для primary кнопок */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    background-size: 200% 100% !important;
+    background-position: 100% 0 !important;
+    transition: background-position 0.5s ease !important;
+}
+
+.btn-primary:hover {
+    background-position: 0 0 !important;
+}
+
+/* Волновой эффект при клике */
+.btn::after, .export-btn::after, .export-recipes-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.btn:focus:not(:active)::after, 
+.export-btn:focus:not(:active)::after,
+.export-recipes-btn:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+/* Анимация для кнопок в таблицах */
+.table button {
+    transition: all 0.2s ease !important;
+}
+
+.table button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Стили для вкладок графиков */
+.chart-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.chart-tab {
+    padding: 8px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chart-tab:hover {
+    transform: translateY(-2px);
+    background: var(--bg-primary);
+    border-color: var(--primary-light);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-tab.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+}
+
+.chart-tab.active:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px) scale(1.02);
+}
+/* Дополнительные анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Анимация для статистических карточек */
+.stat-card {
+    animation: fadeIn 0.6s ease-out backwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Анимация для карточек материалов */
+.material-item {
+    animation: fadeIn 0.5s ease-out backwards;
+}
+
+/* Анимация для табличных строк */
+.table tbody tr {
+    animation: slideInLeft 0.5s ease-out backwards;
+}
+
+/* Анимация для графиков */
+.chart-container {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Анимация для элементов форм при появлении */
+.form-group {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Эффект пульсации для важных кнопок */
+.btn-primary {
+    animation: pulse 2s infinite;
+}
+
+/* Анимация для иконок */
+.card-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Анимация загрузки */
+.loading-spinner {
+    animation: spin 1s linear infinite, pulse 2s ease-in-out infinite;
+}
+
+/* Анимация появления уведомлений */
+.notification {
+    animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+               fadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) 2.6s forwards;
+}
+
+/* Анимация для выпадающих списков */
+.form-select option {
+    transition: all 0.3s ease;
+}
+
+.form-select option:hover {
+    background: var(--primary-light);
+    transform: translateX(5px);
+}
+
+/* Анимация для чекбоксов и радиокнопок */
+input[type="checkbox"],
+input[type="radio"] {
+    transition: all 0.3s ease;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    transform: scale(1.2);
+}
+
+/* Анимация для ссылок на карточках */
+.card-link {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-link:hover .card {
+    transform: translateY(-10px) scale(1.02);
+}
+
+/* Анимация для модальных окон */
+.modal {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Анимация для аккордеонов */
+.accordion-content {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Анимация для вкладок */
+.tab-content {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Анимация для progress bar */
+.progress-bar {
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Анимация для счетчиков */
+.counter {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Анимация для появления текста */
+.typewriter {
+    overflow: hidden;
+    border-right: .15em solid var(--primary);
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--primary) }
+}
+
+/* Анимация для shimmer эффекта */
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--bg-secondary) 0%,
+        var(--bg-primary) 50%,
+        var(--bg-secondary) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Анимация для появления с увеличением */
+.scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Анимация для вращения */
+.rotate-in {
+    animation: rotateIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes rotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* Анимация для bounce эффекта */
+.bounce-in {
+    animation: bounceIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

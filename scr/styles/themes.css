@@ -1,0 +1,144 @@
+/* Темная тема (по умолчанию) */
+:root {
+    /* Цвета для темной темы */
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #8b5cf6;
+    --secondary: #06d6a0;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border: #475569;
+    
+    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --gradient-card: linear-gradient(145deg, #334155 0%, #475569 100%);
+    --gradient-accent: linear-gradient(135deg, #06d6a0 0%, #10b981 100%);
+    
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* Светлая тема */
+[data-theme="light"] {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #6366f1;
+    --secondary: #059669;
+    --accent: #d97706;
+    --danger: #dc2626;
+    --success: #059669;
+    --warning: #d97706;
+    
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    
+    --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    --gradient-card: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+    --gradient-accent: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Кнопка переключения темы */
+.theme-toggle {
+    background: var(--gradient-card);
+    border: 2px solid var(--border);
+    color: var(--text-primary);
+    border-radius: var(--radius-lg);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin-left: var(--space-sm);
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+}
+
+.theme-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+[data-theme="light"] .theme-icon {
+    transform: rotate(180deg);
+    content: "☀️";
+}
+
+/* Адаптация всех элементов под темы */
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s ease;
+}
+
+.card {
+    background: var(--gradient-card);
+    border-color: var(--border);
+    transition: all 0.3s ease;
+}
+
+.form-input {
+    background: var(--bg-secondary);
+    border-color: var(--border);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.table th {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.table td {
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+.material-item {
+    background: var(--bg-secondary);
+    border-color: var(--border);
+}
+
+.rate-card, .stat-card {
+    background: var(--gradient-card);
+    border-color: var(--border);
+}
+
+/* Плавные переходы для всех цветовых изменений */
+* {
+    transition: background-color 0.3s ease, 
+                border-color 0.3s ease, 
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}

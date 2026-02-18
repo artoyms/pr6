@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Строительные смеси - Новая смесь</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="transition.css">
+    <style>
+        /* Переменные для светлой темы (по умолчанию) */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #93c5fd;
+            --secondary: #64748b;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        /* Темная тема */
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #94a3b8;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --border-light: #334155;
+            
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-link.active::before {
+            left: 0;
+            opacity: 0.15;
+        }
+
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover::before {
+            opacity: 0.1;
+        }
+
+        .theme-icon {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        [data-theme="dark"] .theme-icon {
+            transform: rotate(180deg);
+        }
+
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .text-success {
+            color: var(--success);
+        }
+
+        .text-bold {
+            font-weight: 700;
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.75rem; }
+        .mb-4 { margin-bottom: 2.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.75rem; }
+        .mt-4 { margin-top: 2.5rem; }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger {
+            background: var(--gradient-danger);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            background: var(--bg-primary);
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .material-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .material-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .material-item:hover {
+            border-color: var(--primary-light);
+            transform: translateX(6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .material-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .material-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .material-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .material-price {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--success);
+            transition: color 0.3s ease;
+        }
+
+        .material-price:hover {
+            color: var(--success-light);
+        }
+
+        .material-details {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            transition: color 0.3s ease;
+        }
+
+        .imported-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .imported-badge:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Анимация уведомлений */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-success);
+            color: white;
+            border-radius: var(--radius-lg);
+            z-index: 10000;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xl);
+            font-weight: 600;
+            max-width: 350px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .notification.error {
+            background: var(--gradient-danger);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%) scale(0.9);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+                height: 64px;
+            }
+            
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem 1rem;
+                max-width: 100%;
+            }
+            
+            .flex-between {
+                flex-direction: column;
+                gap: 1.25rem;
+                align-items: stretch;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .btn-lg {
+                padding: 0.875rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Плавные переходы для всех цветовых изменений */
+        * {
+            transition: background-color 0.3s ease, 
+                        border-color 0.3s ease, 
+                        color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">ГОРА ХРУСТАЛЬНАЯ</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="new-recipe.html" class="nav-link active">Новая смесь</a>
+                <a href="recipes.html" class="nav-link">Мои смеси</a>
+                <a href="summary.html" class="nav-link">Сводная</a>
+                <a href="currency.html" class="nav-link">Курсы валют</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="section-header">
+            <div>
+                <h1>Новая строительная смесь</h1>
+                <p class="text-muted">Создайте новую рецептуру с учетом текущих цен на материалы</p>
+            </div>
+            <a href="index.html" class="btn btn-outline btn-sm">
+                ← Назад
+            </a>
+        </div>
+        
+        <div class="card mb-3">
+            <h3 class="mb-2">📝 Основная информация</h3>
+            <div class="form-group">
+                <label class="form-label">Название смеси *</label>
+                <input type="text" class="form-input" id="recipe-name" placeholder="Например: Цементно-песчаная смесь М200">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Описание</label>
+                <textarea class="form-input" id="recipe-description" placeholder="Опишите назначение смеси, особенности применения, технические характеристики" rows="4"></textarea>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <h3 class="mb-2">➕ Добавить материалы</h3>
+            <div class="form-group">
+                <label class="form-label">Выберите материал</label>
+                <select class="form-select" id="material-select">
+                    <option value="">-- Выберите материал из списка --</option>
+                    
+                    <!-- Цементы -->
+                    <optgroup label="🏗️ Цементы">
+                        <option value="1">Цемент М500 Д0 - 12.50 ₽/кг</option>
+                        <option value="2">Цемент М400 Д20 - 10.80 ₽/кг</option>
+                        <option value="3">Цемент М300 - 9.50 ₽/кг</option>
+                        <option value="4">Белый цемент - 28.40 ₽/кг</option>
+                        <option value="5">Глиноземистый цемент - 45.60 ₽/кг</option>
+                    </optgroup>
+                    
+                    <!-- Пески -->
+                    <optgroup label="🏖️ Пески">
+                        <option value="6">Песок строительный карьерный - 0.85 ₽/кг</option>
+                        <option value="7">Песок речной мытый - 1.15 ₽/кг</option>
+                        <option value="8">Песок кварцевый - 2.40 ₽/кг</option>
+                        <option value="9">Песок формовочный - 1.80 ₽/кг</option>
+                        <option value="10">Песок мелкозернистый - 1.05 ₽/кг</option>
+                    </optgroup>
+                    
+                    <!-- Щебень -->
+                    <optgroup label="🪨 Щебень">
+                        <option value="11">Щебень гранитный 5-20 мм - 1.20 ₽/кг</option>
+                        <option value="12">Щебень гравийный 10-20 мм - 1.05 ₽/кг</option>
+                        <option value="13">Щебень известняковый 20-40 мм - 0.95 ₽/кг</option>
+                        <option value="14">Щебень мраморный - 2.80 ₽/кг</option>
+                        <option value="15">Щебень доломитовый - 1.35 ₽/кг</option>
+                    </optgroup>
+                    
+                    <!-- Гипсы и известь -->
+                    <optgroup label="🪵 Гипсы и известь">
+                        <option value="16">Гипс строительный Г-5 - 18.00 ₽/кг</option>
+                        <option value="17">Гипс высокопрочный Г-16 - 25.60 ₽/кг</option>
+                        <option value="18">Известь гашеная - 8.40 ₽/кг</option>
+                        <option value="19">Известь негашеная - 7.90 ₽/кг</option>
+                    </optgroup>
+                    
+                    <!-- Импортные материалы (из currency.html) -->
+                    <optgroup label="🌍 Импортные материалы">
+                        <option value="20">Химические добавки премиум (Германия) - 245.00 ₽/кг</option>
+                        <option value="21">Пластификатор суперсильный (США) - 320.00 ₽/л</option>
+                        <option value="22">Минеральные наполнители (Китай) - 45.80 ₽/кг</option>
+                        <option value="23">Полимерные волокна (Италия) - 450.00 ₽/кг</option>
+                        <option value="24">Гиперпластификатор (Япония) - 560.00 ₽/кг</option>
+                        <option value="25">Красители минеральные (Франция) - 320.00 ₽/кг</option>
+                        <option value="26">Гидрофобизатор (Швейцария) - 380.00 ₽/л</option>
+                        <option value="27">Ускоритель твердения (Германия) - 410.00 ₽/кг</option>
+                        <option value="28">Замедлитель схватывания (США) - 290.00 ₽/кг</option>
+                        <option value="29">Противоморозная добавка (Финляндия) - 380.00 ₽/кг</option>
+                        <option value="30">Газообразователь (Великобритания) - 420.00 ₽/кг</option>
+                        <option value="31">Кварцевый песок (Чехия) - 35.00 ₽/кг</option>
+                    </optgroup>
+                    
+                    <!-- Прочие -->
+                    <optgroup label="🧪 Прочие материалы">
+                        <option value="32">Пластификатор С-3 - 85.00 ₽/кг</option>
+                        <option value="33">Противоморозная добавка - 65.00 ₽/кг</option>
+                        <option value="34">Краситель для бетона - 120.00 ₽/кг</option>
+                        <option value="35">Полипропиленовое волокно - 180.00 ₽/кг</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Количество *</label>
+                <input type="number" class="form-input" id="material-quantity" placeholder="0.00" step="0.01" min="0.01">
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="addMaterial()" style="width: 100%;">
+                <span>➕ Добавить материал</span>
+            </button>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="flex-between mb-3">
+                <h3>📦 Выбранные материалы</h3>
+                <span class="text-muted" id="materials-count">0 материалов</span>
+            </div>
+            <div id="selected-materials">
+                <div class="text-center p-4">
+                    <div class="text-muted" style="font-size: 1.1rem; margin-bottom: 0.5rem;">
+                        🧱 Материалы не добавлены
+                    </div>
+                    <p class="text-muted">Начните добавлять материалы из списка выше</p>
+                </div>
+            </div>
+            <div id="materials-total" class="text-center mt-4" style="display: none;">
+                <div class="text-muted mb-1">Общая стоимость материалов</div>
+                <div class="text-success" style="font-size: 2rem; font-weight: 800;">
+                    <span id="total-cost">0.00</span> ₽
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <button class="btn btn-primary btn-lg" onclick="saveRecipe()" style="width: 100%; padding: 1.25rem;">
+                <span style="font-size: 1.2rem;">💾 Сохранить рецептуру</span>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // ========== Плавные переходы между страницами ==========
+        function initPageTransitions() {
+            const navLinks = document.querySelectorAll('.nav-link:not(.theme-toggle)');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.href && !this.classList.contains('active')) {
+                        e.preventDefault();
+                        
+                        document.body.style.opacity = '0';
+                        document.body.style.transform = 'translateY(-20px)';
+                        document.body.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                        
+                        setTimeout(() => {
+                            window.location.href = this.href;
+                        }, 300);
+                    }
+                });
+            });
+            
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'translateY(0)';
+                document.body.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }, 100);
+        }
+
+        // ========== Управление темой ==========
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.themeIcon = this.themeToggle.querySelector('.theme-icon');
+                this.initTheme();
+            }
+            
+            initTheme() {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                this.updateThemeIcon(savedTheme);
+                
+                this.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+            }
+            
+            toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                this.updateThemeIcon(newTheme);
+                
+                this.showNotification(`Тема изменена на ${newTheme === 'dark' ? 'тёмную 🌙' : 'светлую ☀️'}`, 'success');
+            }
+            
+            updateThemeIcon(theme) {
+                this.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+            
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                    setTimeout(() => notification.remove(), 400);
+                }, 3000);
+            }
+        }
+
+        // ========== Логика рецептов ==========
+        let selectedMaterials = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            window.themeManager = new ThemeManager();
+            initPageTransitions();
+            
+            if (!localStorage.getItem('recipes')) {
+                localStorage.setItem('recipes', JSON.stringify([]));
+            }
+            
+            updateMaterialsCount();
+            
+            // Анимация для кнопок добавления материала
+            const addMaterialBtn = document.querySelector('.btn-primary[onclick="addMaterial()"]');
+            if (addMaterialBtn) {
+                addMaterialBtn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                addMaterialBtn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            }
+            
+            // Анимация для поля ввода
+            const inputs = document.querySelectorAll('.form-input, .form-select');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.transform = 'scale(1.01)';
+                    this.style.boxShadow = '0 0 0 4px rgba(59, 130, 246, 0.2)';
+                });
+                input.addEventListener('blur', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+        
+        function addMaterial() {
+            const select = document.getElementById('material-select');
+            const quantityInput = document.getElementById('material-quantity');
+            const quantity = quantityInput.value;
+            
+            if (!select.value || !quantity || parseFloat(quantity) <= 0) {
+                window.themeManager.showNotification('Выберите материал и введите количество больше 0', 'error');
+                return;
+            }
+            
+            const materialText = select.options[select.selectedIndex].text;
+            const materialParts = materialText.split(' - ');
+            
+            if (materialParts.length < 2) {
+                window.themeManager.showNotification('Ошибка формата материала', 'error');
+                return;
+            }
+            
+            const priceMatch = materialParts[1].match(/(\d+\.?\d*)/);
+            if (!priceMatch) {
+                window.themeManager.showNotification('Ошибка определения цены материала', 'error');
+                return;
+            }
+            
+            const price = parseFloat(priceMatch[1]);
+            const unit = materialText.includes('₽/л') ? 'л' : 'кг';
+            const total = price * parseFloat(quantity);
+            
+            const existingIndex = selectedMaterials.findIndex(item => 
+                item.name === materialParts[0] && item.price === price
+            );
+            
+            if (existingIndex > -1) {
+                selectedMaterials[existingIndex].quantity += parseFloat(quantity);
+                selectedMaterials[existingIndex].total = selectedMaterials[existingIndex].quantity * price;
+            } else {
+                selectedMaterials.push({
+                    name: materialParts[0],
+                    quantity: parseFloat(quantity),
+                    price: price,
+                    total: total,
+                    unit: unit,
+                    isImported: materialText.includes('Германия') || 
+                              materialText.includes('США') || 
+                              materialText.includes('Китай') ||
+                              materialText.includes('Италия') ||
+                              materialText.includes('Япония') ||
+                              materialText.includes('Франция') ||
+                              materialText.includes('Швейцария') ||
+                              materialText.includes('Финляндия') ||
+                              materialText.includes('Великобритания') ||
+                              materialText.includes('Чехия')
+                });
+            }
+            
+            updateMaterialsList();
+            quantityInput.value = '';
+            select.value = '';
+            
+            // Анимация успешного добавления
+            const successIcon = document.createElement('div');
+            successIcon.innerHTML = '✅';
+            successIcon.style.position = 'fixed';
+            successIcon.style.fontSize = '2rem';
+            successIcon.style.zIndex = '10000';
+            successIcon.style.animation = 'fadeOut 1s ease forwards';
+            successIcon.style.top = '50%';
+            successIcon.style.left = '50%';
+            successIcon.style.transform = 'translate(-50%, -50%)';
+            document.body.appendChild(successIcon);
+            
+            setTimeout(() => {
+                successIcon.remove();
+            }, 1000);
+            
+            window.themeManager.showNotification(`✅ Материал "${materialParts[0]}" добавлен`, 'success');
+        }
+        
+        function updateMaterialsList() {
+            const container = document.getElementById('selected-materials');
+            const totalElement = document.getElementById('materials-total');
+            
+            if (selectedMaterials.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center p-4">
+                        <div class="text-muted" style="font-size: 1.1rem; margin-bottom: 0.5rem;">
+                            🧱 Материалы не добавлены
+                        </div>
+                        <p class="text-muted">Начните добавлять материалы из списка выше</p>
+                    </div>
+                `;
+                totalElement.style.display = 'none';
+                updateMaterialsCount();
+                return;
+            }
+            
+            container.innerHTML = selectedMaterials.map((item, index) => {
+                const isImported = item.isImported;
+                
+                return `
+                    <div class="material-item" style="animation: fadeIn 0.5s ease-out;">
+                        <div class="material-header">
+                            <div class="material-name">
+                                ${item.name}
+                                ${isImported ? '<span class="imported-badge">ИМПОРТ</span>' : ''}
+                            </div>
+                            <button class="btn btn-danger btn-sm" onclick="removeMaterial(${index})" title="Удалить">
+                                ✕
+                            </button>
+                        </div>
+                        <div class="material-details">
+                            <div>
+                                📦 <strong>${item.quantity} ${item.unit}</strong> × 
+                                💰 <strong>${item.price} ₽/${item.unit}</strong> = 
+                                <span class="text-bold" style="color: var(--success);">${item.total.toFixed(2)} ₽</span>
+                            </div>
+                            <div style="margin-top: 0.5rem; font-size: 0.85rem;">
+                                <span class="text-muted">#${index + 1}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            const total = selectedMaterials.reduce((sum, item) => sum + item.total, 0);
+            document.getElementById('total-cost').textContent = total.toFixed(2);
+            totalElement.style.display = 'block';
+            
+            // Анимация появления итоговой стоимости
+            totalElement.style.opacity = '0';
+            totalElement.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                totalElement.style.transition = 'all 0.5s ease';
+                totalElement.style.opacity = '1';
+                totalElement.style.transform = 'translateY(0)';
+            }, 100);
+            
+            updateMaterialsCount();
+        }
+        
+        function updateMaterialsCount() {
+            const countElement = document.getElementById('materials-count');
+            countElement.textContent = `${selectedMaterials.length} материал${selectedMaterials.length === 1 ? '' : selectedMaterials.length > 1 && selectedMaterials.length < 5 ? 'а' : 'ов'}`;
+            
+            // Анимация изменения счетчика
+            countElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                countElement.style.transition = 'transform 0.3s ease';
+                countElement.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        function removeMaterial(index) {
+            const materialName = selectedMaterials[index].name;
+            
+            // Анимация удаления
+            const materialElement = document.querySelectorAll('.material-item')[index];
+            if (materialElement) {
+                materialElement.style.transform = 'translateX(-100%)';
+                materialElement.style.opacity = '0';
+                materialElement.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                setTimeout(() => {
+                    selectedMaterials.splice(index, 1);
+                    updateMaterialsList();
+                    
+                    window.themeManager.showNotification(`🗑️ Материал "${materialName}" удален`, 'success');
+                }, 500);
+            } else {
+                selectedMaterials.splice(index, 1);
+                updateMaterialsList();
+                window.themeManager.showNotification(`🗑️ Материал "${materialName}" удален`, 'success');
+            }
+        }
+        
+        function saveRecipe() {
+            const name = document.getElementById('recipe-name').value.trim();
+            const description = document.getElementById('recipe-description').value.trim();
+            
+            if (!name) {
+                window.themeManager.showNotification('❌ Введите название смеси', 'error');
+                document.getElementById('recipe-name').focus();
+                
+                // Анимация ошибки
+                const nameInput = document.getElementById('recipe-name');
+                nameInput.style.borderColor = 'var(--danger)';
+                nameInput.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.2)';
+                setTimeout(() => {
+                    nameInput.style.borderColor = '';
+                    nameInput.style.boxShadow = '';
+                }, 1000);
+                return;
+            }
+            
+            if (selectedMaterials.length === 0) {
+                window.themeManager.showNotification('❌ Добавьте хотя бы один материал', 'error');
+                return;
+            }
+            
+            const totalCost = selectedMaterials.reduce((sum, item) => sum + item.total, 0);
+            
+            const recipe = {
+                id: Date.now(),
+                name: name,
+                description: description || 'Без описания',
+                materials: [...selectedMaterials],
+                totalCost: totalCost,
+                createdDate: new Date().toLocaleDateString('ru-RU'),
+                createdDateTime: new Date().toLocaleString('ru-RU'),
+                importedMaterialsCount: selectedMaterials.filter(m => m.isImported).length
+            };
+            
+            const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+            recipes.push(recipe);
+            localStorage.setItem('recipes', JSON.stringify(recipes));
+            
+            window.themeManager.showNotification(`✅ Рецептура "${name}" успешно сохранена!`, 'success');
+            
+            // Анимация сохранения
+            const saveBtn = document.querySelector('.btn-primary[onclick="saveRecipe()"]');
+            if (saveBtn) {
+                saveBtn.style.background = 'var(--gradient-success)';
+                saveBtn.innerHTML = '<span style="font-size: 1.2rem;">✅ Сохранено!</span>';
+                
+                setTimeout(() => {
+                    saveBtn.style.background = '';
+                    saveBtn.innerHTML = '<span style="font-size: 1.2rem;">💾 Сохранить рецептуру</span>';
+                    
+                    document.getElementById('recipe-name').value = '';
+                    document.getElementById('recipe-description').value = '';
+                    selectedMaterials = [];
+                    updateMaterialsList();
+                    
+                    setTimeout(() => {
+                        window.location.href = 'recipes.html';
+                    }, 1500);
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

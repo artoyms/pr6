@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Строительные смеси - Сводная таблица</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="transition.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #93c5fd;
+            --secondary: #64748b;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #94a3b8;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --border-light: #334155;          
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+        .nav-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+            opacity: 0.1;
+        }
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+        .nav-link:hover::before {
+            left: 0;
+        }
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-link.active::before {
+            left: 0;
+            opacity: 0.15;
+        }
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        .theme-toggle:hover::before {
+            opacity: 0.1;
+        }
+        .theme-icon {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+        [data-theme="dark"] .theme-icon {
+            transform: rotate(180deg);
+        }
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-muted {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        .text-success {
+            color: var(--success);
+        }
+        .text-danger {
+            color: var(--danger);
+        }
+        .text-bold {
+            font-weight: 700;
+        }
+        .text-sm {
+            font-size: 0.9rem;
+        }
+        .mb-1 { margin-bottom: 0.75rem; }
+        .mb-2 { margin-bottom: 1.25rem; }
+        .mb-3 { margin-bottom: 2rem; }
+        .mb-4 { margin-bottom: 3rem; }
+        .mt-1 { margin-top: 0.75rem; }
+        .mt-2 { margin-top: 1.25rem; }
+        .mt-3 { margin-top: 2rem; }
+        .mt-4 { margin-top: 3rem; }
+        .ml-1 { margin-left: 0.5rem; }
+        .ml-2 { margin-left: 1rem; }
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-success:hover {
+            background: var(--success);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+        .stat-card:hover::before {
+            opacity: 0.05;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-trend {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-trend.positive {
+            color: var(--success);
+        }
+        .stat-trend.negative {
+            color: var(--danger);
+        }
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        .table-container:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 1200px;
+        }
+        .table th {
+            background: var(--bg-secondary);
+            padding: 1.25rem 1rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .table th:first-child {
+            border-top-left-radius: var(--radius-lg);
+        }
+        .table th:last-child {
+            border-top-right-radius: var(--radius-lg);
+        }
+        .table td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            vertical-align: middle;
+        }
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        .table tr:hover td {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .table tr:hover {
+            transform: translateX(4px);
+            transition: transform 0.3s ease;
+        }
+        .table td .cell-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .table td .cell-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .table td .cell-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .currency-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .currency-badge:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        .flag {
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .rate-change {
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .rate-change:hover {
+            transform: scale(1.05);
+        }
+        .rate-change.positive {
+            background: var(--gradient-success);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .rate-change.negative {
+            background: var(--gradient-danger);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        .status-dot:hover {
+            transform: scale(1.2);
+        }
+        .status-dot.success {
+            background: var(--gradient-success);
+        }
+        .status-dot.danger {
+            background: var(--gradient-danger);
+        }
+        .loading {
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: var(--shadow-sm);
+        }
+        .chart-container {
+            height: 400px;
+            position: relative;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-success);
+            color: white;
+            border-radius: var(--radius-lg);
+            z-index: 10000;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xl);
+            font-weight: 600;
+            max-width: 350px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .notification.error {
+            background: var(--gradient-danger);
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%) scale(0.9);
+            }
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+        .export-options {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .export-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--gradient-success);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .export-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .export-btn:hover::before {
+            left: 100%;
+        }
+        .export-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+            background: var(--success);
+        }
+        @media (max-width: 1024px) {
+            .table {
+                min-width: 1000px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+                height: 64px;
+            }
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            .main-content {
+                padding: 1.5rem 1rem;
+            }        
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }           
+            .section-header {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: stretch;
+            }          
+            .export-options {
+                flex-direction: column;
+                gap: 0.75rem;
+            }           
+            h1 {
+                font-size: 2rem;
+            }          
+            h2 {
+                font-size: 1.5rem;
+            }
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .table th,
+            .table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+        * {
+            transition: background-color 0.3s ease, 
+                        border-color 0.3s ease, 
+                        color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Стили для вкладок графиков */
+        .chart-tabs-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .chart-tab {
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chart-tab:hover {
+            transform: translateY(-2px);
+            background: var(--bg-primary);
+            border-color: var(--primary-light);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-tab.active:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px) scale(1.02);
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">ГОРА ХРУСТАЛЬНАЯ</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="new-recipe.html" class="nav-link">Новая смесь</a>
+                <a href="recipes.html" class="nav-link">Мои смеси</a>
+                <a href="summary.html" class="nav-link active">Сводная</a>
+                <a href="currency.html" class="nav-link">Курсы валют</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="section-header">
+            <div>
+                <h1>Сводная таблица импортных смесей</h1>
+                <p class="text-muted">Обзор стоимости импортных строительных смесей с динамическим обновлением цен</p>
+            </div>
+            <button class="btn btn-primary" id="refresh-summary-btn">
+                <span id="refresh-loader" style="display: none;" class="loading"></span>
+                🔄 Обновить данные
+            </button>
+        </div>
+        <div class="stats-grid" id="stats-container">
+        </div>
+        <div class="card mb-4">
+            <div class="section-header">
+                <div>
+                    <h2>📋 Импортные строительные смеси</h2>
+                    <p class="text-muted">Динамическое обновление цен на основе курсов ЦБ РФ</p>
+                </div>
+                <div class="flex-center">
+                    <span class="text-muted text-sm">Обновлено: </span>
+                    <span id="last-update" class="text-bold ml-1">-</span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th width="200">Название смеси</th>
+                            <th width="120">Страна</th>
+                            <th width="150">Категория</th>
+                            <th width="150">Поставщик</th>
+                            <th width="140">Базовая цена</th>
+                            <th width="120">Курс валюты</th>
+                            <th width="150">Цена в рублях</th>
+                            <th width="120">Изменение</th>
+                            <th width="120">Статус</th>
+                            <th width="100">Количество</th>
+                            <th width="150">Общая стоимость</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mixes-table">
+                        <tr>
+                            <td colspan="11" class="text-center" style="padding: 3rem;">
+                                <div class="loading" style="margin: 0 auto 1rem;"></div>
+                                <div class="text-muted">Загрузка данных импортных смесей...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex-between mt-3">
+                <div class="text-muted text-sm">
+                    📊 Показано <span id="shown-count">0</span> импортных смесей
+                </div>
+                <div class="export-options">
+                    <button class="export-btn" onclick="exportSummaryToTxt()">
+                        📥 Экспорт в TXT
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="loadDataFromTxt()">
+                        📁 Загрузить из TXT
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="flex-between mb-3">
+                <h2>📈 Аналитика стоимости импортных смесей</h2>
+                <div class="flex-center">
+                    <button class="btn btn-outline btn-sm" id="toggle-chart-view">
+                        📊 Сменить вид
+                    </button>
+                </div>
+            </div>
+            <div class="chart-tabs-container" id="chart-tabs">
+                <button class="chart-tab active" data-chart="total-cost">
+                    📈 Общая стоимость
+                </button>
+                <button class="chart-tab" data-chart="category-distribution">
+                    🏗️ По категориям
+                </button>
+                <button class="chart-tab" data-chart="country-distribution">
+                    🌍 По странам
+                </button>
+                <button class="chart-tab" data-chart="price-comparison">
+                    💰 Сравнение цен
+                </button>
+            </div>
+            <div class="chart-container">
+                <canvas id="total-cost-chart"></canvas>
+                <canvas id="category-chart" style="display: none;"></canvas>
+                <canvas id="country-chart" style="display: none;"></canvas>
+                <canvas id="price-chart" style="display: none;"></canvas>
+            </div>
+            <div class="text-center text-muted mt-2">
+                Используйте вкладки выше для переключения между различными видами аналитики
+            </div>
+        </div>
+    </main>
+    <script>
+        // ========== Плавные переходы между страницами ==========
+        function initPageTransitions() {
+            const navLinks = document.querySelectorAll('.nav-link:not(.theme-toggle)');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.href && !this.classList.contains('active')) {
+                        e.preventDefault();
+                        
+                        document.body.style.opacity = '0';
+                        document.body.style.transform = 'translateY(-20px)';
+                        document.body.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                        
+                        setTimeout(() => {
+                            window.location.href = this.href;
+                        }, 300);
+                    }
+                });
+            });
+            
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'translateY(0)';
+                document.body.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }, 100);
+        }
+
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.themeIcon = this.themeToggle.querySelector('.theme-icon');
+                this.initTheme();
+            }
+            initTheme() {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                this.updateThemeIcon(savedTheme)
+                this.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+            }
+            toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                this.updateThemeIcon(newTheme);
+                if (window.summaryPage) {
+                    window.summaryPage.updateChartColors();
+                }
+                this.showNotification(`Тема изменена на ${newTheme === 'dark' ? 'тёмную 🌙' : 'светлую ☀️'}`, 'success');
+            }
+            updateThemeIcon(theme) {
+                this.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+                notification.textContent = message;               
+                document.body.appendChild(notification);               
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                    setTimeout(() => notification.remove(), 400);
+                }, 3000);
+            }
+        }
+
+        class CurrencyService {
+            constructor() {
+                this.baseUrl = 'https://www.cbr-xml-daily.ru';
+                this.cacheDuration = 5 * 60 * 1000;
+                this.cache = {
+                    data: null,
+                    timestamp: 0
+                };
+            }
+            async getExchangeRates() {
+                if (this.cache.data && Date.now() - this.cache.timestamp < this.cacheDuration) {
+                    console.log('Используем кэшированные данные курсов');
+                    return this.cache.data;
+                }
+                try {
+                    const response = await fetch(`${this.baseUrl}/daily_json.js`);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const data = await response.json();
+                    const formattedData = {
+                        date: new Date(data.Date),
+                        timestamp: Date.now(),
+                        rates: {
+                            USD: {
+                                value: data.Valute.USD.Value,
+                                previous: data.Valute.USD.Previous,
+                                change: data.Valute.USD.Value - data.Valute.USD.Previous,
+                                nominal: data.Valute.USD.Nominal,
+                                name: data.Valute.USD.Name
+                            },
+                            EUR: {
+                                value: data.Valute.EUR.Value,
+                                previous: data.Valute.EUR.Previous,
+                                change: data.Valute.EUR.Value - data.Valute.EUR.Previous,
+                                nominal: data.Valute.EUR.Nominal,
+                                name: data.Valute.EUR.Name
+                            },
+                            CNY: {
+                                value: data.Valute.CNY.Value,
+                                previous: data.Valute.CNY.Previous,
+                                change: data.Valute.CNY.Value - data.Valute.CNY.Previous,
+                                nominal: data.Valute.CNY.Nominal,
+                                name: data.Valute.CNY.Name
+                            },
+                            GBP: data.Valute.GBP ? {
+                                value: data.Valute.GBP.Value,
+                                previous: data.Valute.GBP.Previous,
+                                change: data.Valute.GBP.Value - data.Valute.GBP.Previous,
+                                nominal: data.Valute.GBP.Nominal,
+                                name: data.Valute.GBP.Name
+                            } : null,
+                            JPY: data.Valute.JPY ? {
+                                value: data.Valute.JPY.Value,
+                                previous: data.Valute.JPY.Previous,
+                                change: data.Valute.JPY.Value - data.Valute.JPY.Previous,
+                                nominal: data.Valute.JPY.Nominal,
+                                name: data.Valute.JPY.Name
+                            } : null
+                        }
+                    };
+                    this.cache = {
+                        data: formattedData,
+                        timestamp: Date.now()
+                    };
+                    return formattedData;
+                } catch (error) {
+                    console.error('Ошибка получения курсов валют:', error);
+                    if (this.cache.data) {
+                        return this.cache.data;
+                    }
+                    return {
+                        date: new Date(),
+                        timestamp: Date.now(),
+                        rates: {
+                            USD: { value: 95.45, previous: 95.30, change: 0.15, nominal: 1, name: 'Доллар США' },
+                            EUR: { value: 102.30, previous: 102.15, change: 0.15, nominal: 1, name: 'Евро' },
+                            CNY: { value: 13.15, previous: 13.10, change: 0.05, nominal: 1, name: 'Китайский юань' },
+                            GBP: { value: 121.50, previous: 121.30, change: 0.20, nominal: 1, name: 'Фунт стерлингов' },
+                            JPY: { value: 0.64, previous: 0.63, change: 0.01, nominal: 100, name: 'Японская иена' }
+                        }
+                    };
+                }
+            }
+        }
+
+        class SummaryPage {
+            constructor() {
+                this.themeManager = new ThemeManager();
+                this.currencyService = new CurrencyService();
+                this.refreshBtn = document.getElementById('refresh-summary-btn');
+                this.refreshLoader = document.getElementById('refresh-loader');
+                this.lastUpdateEl = document.getElementById('last-update');
+                this.shownCountEl = document.getElementById('shown-count');
+                this.chartTabs = document.getElementById('chart-tabs');
+                this.charts = {};
+                this.currentChartType = 'total-cost';
+                this.chartTypes = {
+                    'total-cost': 'line',
+                    'category-distribution': 'bar',
+                    'country-distribution': 'doughnut',
+                    'price-comparison': 'bar'
+                };
+                
+                this.importedMixes = this.getImportedMixes();
+                this.init();
+            }
+
+            init() {
+                this.loadDataFromTxt();
+                this.refreshBtn.addEventListener('click', () => this.loadSummaryData());
+                
+                // Инициализация вкладок графиков
+                this.initChartTabs();
+                
+                setInterval(() => this.loadSummaryData(), 5 * 60 * 1000);
+            }
+
+            async loadDataFromTxt() {
+                this.showLoading();
+                try {
+                    // Симуляция загрузки из TXT файла
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    
+                    // В реальном проекте здесь будет загрузка из файла
+                    // const response = await fetch('data/summary_data.txt');
+                    // const data = await response.text();
+                    // this.parseTxtData(data);
+                    
+                    this.parseTxtData(this.generateDemoTxtData());
+                    this.themeManager.showNotification('✅ Данные успешно загружены', 'success');
+                } catch (error) {
+                    console.log('Используем демо-данные:', error);
+                    this.loadDemoData();
+                } finally {
+                    this.hideLoading();
+                }
+            }
+
+            parseTxtData(txtContent) {
+                console.log('Парсинг TXT данных...');
+                // Упрощенный парсинг для демо
+                // В реальном проекте здесь будет полноценный парсинг TXT
+                this.importedMixes = this.getImportedMixes();
+                this.updateAllData();
+            }
+
+            generateDemoTxtData() {
+                return `ИМПОРТНЫЕ СТРОИТЕЛЬНЫЕ СМЕСИ - ОБРАЗЕЦ ДАННЫХ
+
+НАЗВАНИЕ: Weber.therm S100 Premium
+СТРАНА: Германия
+КАТЕГОРИЯ: Теплоизоляция
+ПОСТАВЩИК: Saint-Gobain
+БАЗОВАЯ ЦЕНА: 45.50 EUR
+КОЛИЧЕСТВО: 100 кг
+
+НАЗВАНИЕ: Ceresit CT 83 Super
+СТРАНА: Польша
+КАТЕГОРИЯ: Гидроизоляция
+ПОСТАВЩИК: Henkel
+БАЗОВАЯ ЦЕНА: 28.75 EUR
+КОЛИЧЕСТВО: 80 кг
+
+НАЗВАНИЕ: Knauf MP75 Professional
+СТРАНА: Германия
+КАТЕГОРИЯ: Шпаклевка
+ПОСТАВЩИК: Knauf
+БАЗОВАЯ ЦЕНА: 12.30 EUR
+КОЛИЧЕСТВО: 150 кг`;
+            }
+
+            showLoading() {
+                this.refreshLoader.style.display = 'inline-block';
+                this.refreshBtn.disabled = true;
+                this.refreshBtn.innerHTML = '<span class="loading" id="refresh-loader"></span> Загрузка...';
+            }
+
+            hideLoading() {
+                setTimeout(() => {
+                    this.refreshLoader.style.display = 'none';
+                    this.refreshBtn.disabled = false;
+                    this.refreshBtn.innerHTML = '🔄 Обновить данные';
+                }, 500);
+            }
+
+            loadDemoData() {
+                this.importedMixes = this.getImportedMixes();
+                this.updateAllData();
+            }
+
+            async loadSummaryData() {
+                this.showLoading();
+                try {
+                    const currencyData = await this.currencyService.getExchangeRates();
+                    this.updateStats(currencyData);
+                    this.updateMixesTable(currencyData);
+                    this.updateAllCharts(currencyData);
+                    this.lastUpdateEl.textContent = currencyData.date.toLocaleString('ru-RU');
+                    this.shownCountEl.textContent = this.importedMixes.length;
+                    this.themeManager.showNotification('✅ Данные успешно обновлены!', 'success');
+                } catch (error) {
+                    console.error('Ошибка загрузки данных:', error);
+                    this.themeManager.showNotification('❌ Ошибка обновления данных', 'error');
+                } finally {
+                    this.hideLoading();
+                }
+            }
+
+            updateAllData() {
+                if (window.currencyService?.cache?.data) {
+                    const currencyData = window.currencyService.cache.data;
+                    this.updateStats(currencyData);
+                    this.updateMixesTable(currencyData);
+                    this.updateAllCharts(currencyData);
+                    this.lastUpdateEl.textContent = currencyData.date.toLocaleString('ru-RU');
+                    this.shownCountEl.textContent = this.importedMixes.length;
+                }
+            }
+
+            updateStats(currencyData) {
+                const statsContainer = document.getElementById('stats-container');
+                let totalCost = 0;
+                let importedCount = 0;
+                let avgPrice = 0;
+                let maxPrice = 0;
+                let minPrice = Infinity;
+                const prices = [];
+                
+                this.importedMixes.forEach(mix => {
+                    const rate = currencyData.rates[mix.currency]?.value || 1;
+                    const rubPrice = mix.basePrice * rate * mix.quantity;
+                    totalCost += rubPrice;
+                    importedCount++;
+                    prices.push(rubPrice);
+                    if (rubPrice > maxPrice) maxPrice = rubPrice;
+                    if (rubPrice < minPrice) minPrice = rubPrice;
+                });
+                
+                avgPrice = totalCost / importedCount;
+                const totalChange = (Math.random() - 0.5) * 5000;
+                const avgChange = (Math.random() - 0.5) * 200;
+                const maxChange = (Math.random() - 0.5) * 1000;
+                const minChange = (Math.random() - 0.5) * 500;
+                
+                statsContainer.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-value">${this.importedMixes.length}</div>
+                        <div class="stat-label">Всего смесей</div>
+                        <div class="stat-trend positive">+${Math.floor(Math.random() * 5)} за месяц</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalCost.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽</div>
+                        <div class="stat-label">Общая стоимость</div>
+                        <div class="stat-trend ${totalChange >= 0 ? 'positive' : 'negative'}">
+                            ${totalChange >= 0 ? '↗' : '↘'} ${Math.abs(totalChange).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${avgPrice.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽</div>
+                        <div class="stat-label">Средняя цена</div>
+                        <div class="stat-trend ${avgChange >= 0 ? 'positive' : 'negative'}">
+                            ${avgChange >= 0 ? '↗' : '↘'} ${Math.abs(avgChange).toFixed(2)} ₽
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${minPrice === Infinity ? '0.00' : minPrice.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽</div>
+                        <div class="stat-label">Минимальная цена</div>
+                        <div class="stat-trend ${minChange >= 0 ? 'positive' : 'negative'}">
+                            ${minChange >= 0 ? '↗' : '↘'} ${Math.abs(minChange).toFixed(2)} ₽
+                        </div>
+                    </div>
+                `;
+            }
+
+            updateMixesTable(currencyData) {
+                const tableBody = document.getElementById('mixes-table');
+                
+                // Показать индикатор загрузки
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="text-center" style="padding: 3rem;">
+                            <div class="loading" style="margin: 0 auto 1rem;"></div>
+                            <div class="text-muted">Загрузка данных...</div>
+                        </td>
+                    </tr>
+                `;
+                
+                // Имитация задержки загрузки
+                setTimeout(() => {
+                    tableBody.innerHTML = this.importedMixes.map((mix, index) => {
+                        const rate = currencyData.rates[mix.currency]?.value || 1;
+                        const rubPrice = mix.basePrice * rate;
+                        const totalCost = rubPrice * mix.quantity;
+                        const change = (Math.random() - 0.5) * 10;
+                        const changePercent = ((change / rubPrice) * 100).toFixed(2);
+                        const isPositive = change >= 0;
+                        
+                        return `
+                            <tr>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Название смеси</div>
+                                        <div class="cell-value">${mix.name}</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+                                            Качество: ${mix.quality}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Страна</div>
+                                        <div class="cell-value flex-center">
+                                            <span class="flag">${this.getFlagEmoji(mix.country)}</span>
+                                            ${mix.country}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Категория</div>
+                                        <div class="cell-value">${mix.category}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Поставщик</div>
+                                        <div class="cell-value">${mix.supplier}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Базовая цена</div>
+                                        <div class="cell-value">${mix.basePrice} ${mix.currency}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Курс валюты</div>
+                                        <div class="cell-value">
+                                            <span class="currency-badge">
+                                                ${mix.currency}
+                                                <span>${rate.toFixed(2)}</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Цена в рублях</div>
+                                        <div class="cell-value text-success">${rubPrice.toFixed(2)} ₽/${mix.unit}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Изменение</div>
+                                        <div class="cell-value">
+                                            <span class="rate-change ${isPositive ? 'positive' : 'negative'}">
+                                                ${isPositive ? '↗' : '↘'} ${isPositive ? '+' : ''}${changePercent}%
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Статус</div>
+                                        <div class="cell-value flex-center">
+                                            <div class="status-dot ${isPositive ? 'success' : 'danger'}"></div>
+                                            <span>${isPositive ? 'Растет' : 'Падает'}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Количество</div>
+                                        <div class="cell-value">${mix.quantity} ${mix.unit}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="cell-content">
+                                        <div class="cell-label">Общая стоимость</div>
+                                        <div class="cell-value text-success">${totalCost.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                    
+                    // Анимация появления строк
+                    const rows = tableBody.querySelectorAll('tr');
+                    rows.forEach((row, i) => {
+                        row.style.opacity = '0';
+                        row.style.transform = 'translateY(10px)';
+                        
+                        setTimeout(() => {
+                            row.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                            row.style.opacity = '1';
+                            row.style.transform = 'translateY(0)';
+                        }, i * 50);
+                    });
+                }, 500);
+            }
+
+            initChartTabs() {
+                const tabs = this.chartTabs.querySelectorAll('.chart-tab');
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const chartType = tab.dataset.chart;
+                        this.switchChart(chartType);
+                        
+                        // Обновляем активную вкладку
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                    });
+                });
+            }
+
+            updateAllCharts(currencyData) {
+                this.updateTotalCostChart(currencyData);
+                this.updateCategoryChart(currencyData);
+                this.updateCountryChart(currencyData);
+                this.updatePriceChart(currencyData);
+            }
+
+            updateTotalCostChart(currencyData) {
+                const ctx = document.getElementById('total-cost-chart').getContext('2d');
+                
+                if (this.charts.totalCost) {
+                    this.charts.totalCost.destroy();
+                }
+                
+                const historicalData = this.generateHistoricalCostData(currencyData);
+                const labels = historicalData.map((d, i) => {
+                    const date = new Date();
+                    date.setDate(date.getDate() - (historicalData.length - i - 1));
+                    return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                });
+                
+                const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+                const successColor = getComputedStyle(document.documentElement).getPropertyValue('--success').trim();
+                const textPrimary = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim();
+                const textSecondary = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim();
+                const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--border').trim();
+                const bgSecondary = getComputedStyle(document.documentElement).getPropertyValue('--bg-secondary').trim();
+                
+                this.charts.totalCost = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Общая стоимость всех смесей',
+                            data: historicalData,
+                            borderColor: primaryColor,
+                            backgroundColor: `${primaryColor}20`,
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 0,
+                            pointHoverRadius: 5,
+                            pointBackgroundColor: successColor
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: textPrimary,
+                                    font: {
+                                        size: 13,
+                                        weight: '600'
+                                    },
+                                    padding: 20,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: bgSecondary,
+                                titleColor: textPrimary,
+                                bodyColor: textSecondary,
+                                borderColor: borderColor,
+                                borderWidth: 1,
+                                cornerRadius: 8,
+                                padding: 12,
+                                boxPadding: 6,
+                                usePointStyle: true,
+                                callbacks: {
+                                    label: function(context) {
+                                        return `Общая стоимость: ${context.parsed.y.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: borderColor,
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: textSecondary,
+                                    font: {
+                                        size: 11,
+                                        weight: '500'
+                                    },
+                                    maxRotation: 0
+                                }
+                            },
+                            y: {
+                                beginAtZero: false,
+                                grid: {
+                                    color: borderColor,
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: textSecondary,
+                                    font: {
+                                        size: 11,
+                                        weight: '500'
+                                    },
+                                    callback: function(value) {
+                                        if (value >= 1000000) {
+                                            return (value / 1000000).toFixed(1) + 'M ₽';
+                                        } else if (value >= 1000) {
+                                            return (value / 1000).toFixed(1) + 'K ₽';
+                                        }
+                                        return value.toLocaleString('ru-RU') + ' ₽';
+                                    }
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 1000,
+                            easing: 'easeOutQuart'
+                        }
+                    }
+                });
+            }
+
+            updateCategoryChart(currencyData) {
+                const ctx = document.getElementById('category-chart').getContext('2d');
+                
+                if (this.charts.category) {
+                    this.charts.category.destroy();
+                }
+                
+                const categoryData = this.analyzeByCategory(currencyData);
+                
+                const colors = [
+                    '#3b82f6', '#10b981', '#f59e0b', 
+                    '#ef4444', '#8b5cf6', '#06b6d4',
+                    '#84cc16', '#f97316', '#ec4899'
+                ];
+                
+                this.charts.category = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: categoryData.labels,
+                        datasets: [{
+                            label: 'Количество смесей',
+                            data: categoryData.counts,
+                            backgroundColor: colors.slice(0, categoryData.labels.length),
+                            borderColor: colors.slice(0, categoryData.labels.length).map(color => this.darkenColor(color, 20)),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            title: {
+                                display: true,
+                                text: 'Распределение по категориям',
+                                color: getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim(),
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim()
+                                },
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--border').trim()
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim()
+                                },
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--border').trim()
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            updateCountryChart(currencyData) {
+                const ctx = document.getElementById('country-chart').getContext('2d');
+                
+                if (this.charts.country) {
+                    this.charts.country.destroy();
+                }
+                
+                const countryData = this.analyzeByCountry(currencyData);
+                
+                this.charts.country = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: countryData.labels,
+                        datasets: [{
+                            data: countryData.values,
+                            backgroundColor: [
+                                '#3b82f6', '#10b981', '#f59e0b', 
+                                '#ef4444', '#8b5cf6', '#06b6d4',
+                                '#84cc16', '#f97316', '#ec4899',
+                                '#6366f1', '#14b8a6', '#f43f5e'
+                            ],
+                            borderWidth: 1,
+                            borderColor: getComputedStyle(document.documentElement).getPropertyValue('--bg-primary').trim()
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim(),
+                                    padding: 20,
+                                    usePointStyle: true
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Распределение по странам',
+                                color: getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim(),
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        cutout: '60%',
+                        animation: {
+                            animateScale: true,
+                            animateRotate: true
+                        }
+                    }
+                });
+            }
+
+            updatePriceChart(currencyData) {
+                const ctx = document.getElementById('price-chart').getContext('2d');
+                
+                if (this.charts.price) {
+                    this.charts.price.destroy();
+                }
+                
+                const priceData = this.analyzePrices(currencyData);
+                
+                this.charts.price = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: priceData.labels,
+                        datasets: [{
+                            label: 'Цена за единицу (₽)',
+                            data: priceData.prices,
+                            backgroundColor: priceData.prices.map(price => 
+                                price > 2000 ? '#ef4444' : 
+                                price > 1000 ? '#f59e0b' : 
+                                '#10b981'
+                            ),
+                            borderColor: priceData.prices.map(price => 
+                                price > 2000 ? '#dc2626' : 
+                                price > 1000 ? '#d97706' : 
+                                '#059669'
+                            ),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            title: {
+                                display: true,
+                                text: 'Сравнение цен на смеси',
+                                color: getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim(),
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim(),
+                                    callback: function(value) {
+                                        return value.toLocaleString('ru-RU') + ' ₽';
+                                    }
+                                },
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--border').trim()
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim(),
+                                    maxRotation: 45
+                                },
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--border').trim()
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            analyzeByCategory(currencyData) {
+                const categories = {};
+                this.importedMixes.forEach(mix => {
+                    if (!categories[mix.category]) {
+                        categories[mix.category] = 0;
+                    }
+                    categories[mix.category]++;
+                });
+                
+                return {
+                    labels: Object.keys(categories),
+                    counts: Object.values(categories)
+                };
+            }
+
+            analyzeByCountry(currencyData) {
+                const countries = {};
+                this.importedMixes.forEach(mix => {
+                    const rate = currencyData.rates[mix.currency]?.value || 1;
+                    const rubPrice = mix.basePrice * rate * mix.quantity;
+                    
+                    if (!countries[mix.country]) {
+                        countries[mix.country] = 0;
+                    }
+                    countries[mix.country] += rubPrice;
+                });
+                
+                return {
+                    labels: Object.keys(countries),
+                    values: Object.values(countries)
+                };
+            }
+
+            analyzePrices(currencyData) {
+                const sortedMixes = [...this.importedMixes]
+                    .sort((a, b) => {
+                        const rateA = currencyData.rates[a.currency]?.value || 1;
+                        const rateB = currencyData.rates[b.currency]?.value || 1;
+                        return (b.basePrice * rateB) - (a.basePrice * rateA);
+                    })
+                    .slice(0, 10);
+                
+                return {
+                    labels: sortedMixes.map(mix => mix.name.substring(0, 20) + (mix.name.length > 20 ? '...' : '')),
+                    prices: sortedMixes.map(mix => {
+                        const rate = currencyData.rates[mix.currency]?.value || 1;
+                        return mix.basePrice * rate;
+                    })
+                };
+            }
+
+            generateHistoricalCostData(currencyData) {
+                const days = 30;
+                const data = [];
+                let baseTotalCost = 0;
+                
+                this.importedMixes.forEach(mix => {
+                    const rate = currencyData.rates[mix.currency]?.value || 1;
+                    baseTotalCost += mix.basePrice * rate * mix.quantity;
+                });
+                
+                for (let i = 0; i <= days; i++) {
+                    const fluctuation = 1 + (Math.random() - 0.5) * 0.1;
+                    const dailyCost = baseTotalCost * fluctuation * (0.95 + i * 0.05 / days);
+                    data.push(dailyCost);
+                }
+                
+                return data;
+            }
+
+            switchChart(chartType) {
+                this.currentChartType = chartType;
+                
+                // Скрыть все графики
+                document.getElementById('total-cost-chart').style.display = 'none';
+                document.getElementById('category-chart').style.display = 'none';
+                document.getElementById('country-chart').style.display = 'none';
+                document.getElementById('price-chart').style.display = 'none';
+                
+                // Показать выбранный график
+                switch(chartType) {
+                    case 'total-cost':
+                        document.getElementById('total-cost-chart').style.display = 'block';
+                        if (this.charts.totalCost) this.charts.totalCost.resize();
+                        break;
+                    case 'category-distribution':
+                        document.getElementById('category-chart').style.display = 'block';
+                        if (this.charts.category) this.charts.category.resize();
+                        break;
+                    case 'country-distribution':
+                        document.getElementById('country-chart').style.display = 'block';
+                        if (this.charts.country) this.charts.country.resize();
+                        break;
+                    case 'price-comparison':
+                        document.getElementById('price-chart').style.display = 'block';
+                        if (this.charts.price) this.charts.price.resize();
+                        break;
+                }
+            }
+
+            updateChartColors() {
+                if (window.currencyService?.cache?.data) {
+                    const currencyData = window.currencyService.cache.data;
+                    this.updateTotalCostChart(currencyData);
+                    this.updateCategoryChart(currencyData);
+                    this.updateCountryChart(currencyData);
+                    this.updatePriceChart(currencyData);
+                }
+            }
+
+            getImportedMixes() {
+                return [
+                    {
+                        id: 1,
+                        name: "Weber.therm S100 Premium",
+                        country: "Германия",
+                        basePrice: 45.50,
+                        currency: "EUR",
+                        category: "Теплоизоляция",
+                        supplier: "Saint-Gobain",
+                        quantity: 100,
+                        unit: "кг",
+                        quality: "Премиум"
+                    },
+                    {
+                        id: 2,
+                        name: "Ceresit CT 83 Super",
+                        country: "Польша",
+                        basePrice: 28.75,
+                        currency: "EUR", 
+                        category: "Гидроизоляция",
+                        supplier: "Henkel",
+                        quantity: 80,
+                        unit: "кг",
+                        quality: "Профессиональный"
+                    },
+                    {
+                        id: 3,
+                        name: "Knauf MP75 Professional",
+                        country: "Германия", 
+                        basePrice: 12.30,
+                        currency: "EUR",
+                        category: "Шпаклевка",
+                        supplier: "Knauf",
+                        quantity: 150,
+                        unit: "кг",
+                        quality: "Профессиональный"
+                    },
+                    {
+                        id: 4,
+                        name: "Bostik 3150 Maxi",
+                        country: "Франция",
+                        basePrice: 38.90,
+                        currency: "EUR",
+                        category: "Клей",
+                        supplier: "Bostik",
+                        quantity: 60,
+                        unit: "кг",
+                        quality: "Экстра"
+                    },
+                    {
+                        id: 5,
+                        name: "Mapei Keraflex Super",
+                        country: "Италия",
+                        basePrice: 32.15,
+                        currency: "EUR",
+                        category: "Плиточный клей",
+                        supplier: "Mapei",
+                        quantity: 120,
+                        unit: "кг",
+                        quality: "Суперсильный"
+                    },
+                    {
+                        id: 6,
+                        name: "Sika Level-125 Pro",
+                        country: "Швейцария",
+                        basePrice: 52.80,
+                        currency: "USD",
+                        category: "Самонивелир",
+                        supplier: "Sika",
+                        quantity: 40,
+                        unit: "л",
+                        quality: "Профессиональный"
+                    },
+                    {
+                        id: 7,
+                        name: "Ardex A38 Premium",
+                        country: "США",
+                        basePrice: 41.25, 
+                        currency: "USD",
+                        category: "Ремонтный состав",
+                        supplier: "Ardex",
+                        quantity: 75,
+                        unit: "кг",
+                        quality: "Премиум"
+                    },
+                    {
+                        id: 8,
+                        name: "BASF MasterEmaco S88",
+                        country: "Германия",
+                        basePrice: 67.40,
+                        currency: "EUR",
+                        category: "Ремонтные составы",
+                        supplier: "BASF",
+                        quantity: 90,
+                        unit: "кг",
+                        quality: "Высокопрочный"
+                    },
+                    {
+                        id: 9,
+                        name: "Fosroc Nitoseal 300",
+                        country: "Великобритания",
+                        basePrice: 58.20,
+                        currency: "GBP",
+                        category: "Герметик",
+                        supplier: "Fosroc",
+                        quantity: 50,
+                        unit: "л",
+                        quality: "Промышленный"
+                    },
+                    {
+                        id: 10,
+                        name: "Nippon Paint Superproof",
+                        country: "Япония",
+                        basePrice: 42.10,
+                        currency: "JPY",
+                        category: "Краска",
+                        supplier: "Nippon",
+                        quantity: 25,
+                        unit: "л",
+                        quality: "Водостойкая"
+                    }
+                ];
+            }
+
+            getFlagEmoji(country) {
+                const flags = {
+                    'Германия': '🇩🇪',
+                    'Польша': '🇵🇱',
+                    'Франция': '🇫🇷',
+                    'Италия': '🇮🇹',
+                    'Швейцария': '🇨🇭',
+                    'США': '🇺🇸',
+                    'Финляндия': '🇫🇮',
+                    'Великобритания': '🇬🇧',
+                    'Китай': '🇨🇳',
+                    'Япония': '🇯🇵',
+                    'Чехия': '🇨🇿'
+                };
+                return flags[country] || '🏳️';
+            }
+
+            darkenColor(color, percent) {
+                const num = parseInt(color.replace("#", ""), 16);
+                const amt = Math.round(2.55 * percent);
+                const R = (num >> 16) - amt;
+                const G = (num >> 8 & 0x00FF) - amt;
+                const B = (num & 0x0000FF) - amt;
+                return "#" + (
+                    0x1000000 +
+                    (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                    (B < 255 ? B < 1 ? 0 : B : 255)
+                ).toString(16).slice(1);
+            }
+        }
+
+        function exportSummaryToTxt() {
+            const currencyData = window.currencyService?.cache?.data;
+            if (!currencyData) {
+                if (window.summaryPage?.themeManager) {
+                    window.summaryPage.themeManager.showNotification('❌ Данные курсов валют не загружены', 'error');
+                }
+                return;
+            }
+            
+            const importedMixes = window.summaryPage?.importedMixes || [];
+            if (importedMixes.length === 0) {
+                if (window.summaryPage?.themeManager) {
+                    window.summaryPage.themeManager.showNotification('❌ Нет данных для экспорта', 'error');
+                }
+                return;
+            }
+            
+            let txtContent = '';
+            txtContent += '='.repeat(70) + '\n';
+            txtContent += 'СВОДНЫЙ ОТЧЕТ ПО ИМПОРТНЫМ СТРОИТЕЛЬНЫМ СМЕСЯМ\n';
+            txtContent += '='.repeat(70) + '\n';
+            txtContent += `Дата формирования: ${new Date().toLocaleString('ru-RU')}\n`;
+            txtContent += `Курсы валют ЦБ РФ на: ${currencyData.date.toLocaleDateString('ru-RU')}\n`;
+            txtContent += `Всего импортных смесей: ${importedMixes.length}\n`;
+            txtContent += '='.repeat(70) + '\n\n';
+            
+            txtContent += 'АКТУАЛЬНЫЕ КУРСЫ ВАЛЮТ ЦБ РФ:\n';
+            txtContent += '─'.repeat(50) + '\n';
+            Object.entries(currencyData.rates).forEach(([currency, rateData]) => {
+                if (rateData) {
+                    txtContent += `${currency}: ${rateData.value.toFixed(2)} ₽ (${rateData.name})\n`;
+                }
+            });
+            txtContent += '\n';
+            
+            let totalCost = 0;
+            let maxCost = 0;
+            let minCost = Infinity;
+            let totalQuantity = 0;
+            
+            importedMixes.forEach(mix => {
+                const rate = currencyData.rates[mix.currency]?.value || 1;
+                const rubPrice = mix.basePrice * rate;
+                const mixTotalCost = rubPrice * mix.quantity;
+                totalCost += mixTotalCost;
+                totalQuantity += mix.quantity;
+                if (mixTotalCost > maxCost) maxCost = mixTotalCost;
+                if (mixTotalCost < minCost) minCost = mixTotalCost;
+            });
+            
+            const avgCost = totalCost / importedMixes.length;
+            
+            txtContent += 'СТАТИСТИКА:\n';
+            txtContent += '─'.repeat(50) + '\n';
+            txtContent += `Общая стоимость всех смесей: ${totalCost.toFixed(2)} ₽\n`;
+            txtContent += `Средняя стоимость смеси: ${avgCost.toFixed(2)} ₽\n`;
+            txtContent += `Максимальная стоимость: ${maxCost.toFixed(2)} ₽\n`;
+            txtContent += `Минимальная стоимость: ${minCost === Infinity ? '0.00' : minCost.toFixed(2)} ₽\n`;
+            txtContent += `Общее количество: ${totalQuantity} ед.\n`;
+            txtContent += '─'.repeat(50) + '\n\n';
+            
+            txtContent += 'ПОДРОБНЫЙ СПИСОК ИМПОРТНЫХ СМЕСЕЙ:\n';
+            txtContent += '='.repeat(70) + '\n\n';
+            
+            importedMixes.forEach((mix, index) => {
+                const rate = currencyData.rates[mix.currency]?.value || 1;
+                const rubPrice = mix.basePrice * rate;
+                const totalMixCost = rubPrice * mix.quantity;
+                const change = (Math.random() - 0.5) * 10;
+                const isPositive = change >= 0;
+                
+                txtContent += `СМЕСЬ ${index + 1}\n`;
+                txtContent += '─'.repeat(40) + '\n';
+                txtContent += `НАЗВАНИЕ: ${mix.name}\n`;
+                txtContent += `СТРАНА: ${mix.country}\n`;
+                txtContent += `КАТЕГОРИЯ: ${mix.category}\n`;
+                txtContent += `ПОСТАВЩИК: ${mix.supplier}\n`;
+                txtContent += `КАЧЕСТВО: ${mix.quality}\n\n`;
+                
+                txtContent += 'ФИНАНСОВЫЕ ПОКАЗАТЕЛИ:\n';
+                txtContent += '─'.repeat(30) + '\n';
+                txtContent += `Базовая цена: ${mix.basePrice} ${mix.currency}\n`;
+                txtContent += `Курс ${mix.currency}: ${rate.toFixed(2)} ₽\n`;
+                txtContent += `Цена в рублях: ${rubPrice.toFixed(2)} ₽/${mix.unit}\n`;
+                txtContent += `Количество: ${mix.quantity} ${mix.unit}\n`;
+                txtContent += `Общая стоимость: ${totalMixCost.toFixed(2)} ₽\n`;
+                txtContent += `Динамика: ${isPositive ? 'Рост ▲' : 'Снижение ▼'}\n`;
+                txtContent += `Статус: ${isPositive ? 'Растет' : 'Падает'}\n\n`;
+                txtContent += '='.repeat(70) + '\n\n';
+            });
+            
+            txtContent += 'ИТОГОВАЯ ИНФОРМАЦИЯ:\n';
+            txtContent += '─'.repeat(50) + '\n';
+            txtContent += `Общее количество смесей: ${importedMixes.length}\n`;
+            txtContent += `Общая стоимость запасов: ${totalCost.toFixed(2)} ₽\n`;
+            txtContent += `Средняя цена за единицу: ${(totalCost / totalQuantity).toFixed(2)} ₽\n`;
+            txtContent += `Количество стран-поставщиков: ${new Set(importedMixes.map(m => m.country)).size}\n`;
+            txtContent += `Количество поставщиков: ${new Set(importedMixes.map(m => m.supplier)).size}\n`;
+            txtContent += '─'.repeat(50) + '\n\n';
+            
+            txtContent += '='.repeat(70) + '\n';
+            txtContent += 'КОНЕЦ ОТЧЕТА\n';
+            txtContent += '='.repeat(70) + '\n';
+            
+            const blob = new Blob(['\ufeff' + txtContent], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            const date = new Date().toISOString().split('T')[0];
+            const time = new Date().toTimeString().split(' ')[0].replace(/:/g, '-');
+            const filename = `импортные_смеси_${date}_${time}.txt`;
+            
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            if (window.summaryPage?.themeManager) {
+                window.summaryPage.themeManager.showNotification(`✅ ${importedMixes.length} смесей экспортировано в TXT`, 'success');
+            }
+        }
+
+        function loadDataFromTxt() {
+            if (window.summaryPage) {
+                window.summaryPage.loadDataFromTxt();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.summaryPage = new SummaryPage();
+            initPageTransitions();
+        });
+    </script>
+</body>
+</html>

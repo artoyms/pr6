@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Строительные смеси - Главная</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="transition.css">
+    <style>
+        /* Переменные для светлой темы (по умолчанию) */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #93c5fd;
+            --secondary: #64748b;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        /* Темная тема */
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #94a3b8;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --border-light: #334155;
+            
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-link.active::before {
+            left: 0;
+            opacity: 0.15;
+        }
+
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover::before {
+            opacity: 0.1;
+        }
+
+        .theme-icon {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        [data-theme="dark"] .theme-icon {
+            transform: rotate(180deg);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .text-success {
+            color: var(--success);
+        }
+
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.75rem; }
+        .mb-4 { margin-bottom: 2.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.75rem; }
+        .mt-4 { margin-top: 2.5rem; }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-8px);
+            border-color: var(--primary-light);
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.75rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0.75rem 0;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Анимация уведомлений */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-success);
+            color: white;
+            border-radius: var(--radius-lg);
+            z-index: 10000;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xl);
+            font-weight: 600;
+            max-width: 350px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .notification.error {
+            background: var(--gradient-danger);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%) scale(0.9);
+            }
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+                height: 64px;
+            }
+            
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.25rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .hero-description {
+                font-size: 1.1rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Плавные переходы для всех цветовых изменений */
+        * {
+            transition: background-color 0.3s ease, 
+                        border-color 0.3s ease, 
+                        color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">ГОРА ХРУСТАЛЬНАЯ</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Главная</a>
+                <a href="new-recipe.html" class="nav-link">Новая смесь</a>
+                <a href="recipes.html" class="nav-link">Мои смеси</a>
+                <a href="summary.html" class="nav-link">Сводная</a>
+                <a href="currency.html" class="nav-link">Курсы валют</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section">
+            <h1>Строительные смеси</h1>
+            <p class="hero-description">
+                Современная система расчета себестоимости строительных смесей с динамическим обновлением цен и отслеживанием курсов валют
+            </p>
+        </div>
+        
+        <div class="grid grid-2 mb-4">
+            <a href="new-recipe.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">🧱</div>
+                    <div class="card-title">Новая смесь</div>
+                    <div class="card-description">
+                        Создайте новую рецептуру строительной смеси из широкого ассортимента материалов, включая импортные компоненты
+                    </div>
+                    <div class="btn btn-primary" style="width: 100%;">Создать рецептуру →</div>
+                </div>
+            </a>
+            
+            <a href="recipes.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <div class="card-title">Мои смеси</div>
+                    <div class="card-description">
+                        Просмотр, редактирование и управление существующими рецептурами. Анализ себестоимости и истории изменений
+                    </div>
+                    <div class="btn btn-primary" style="width: 100%;">Открыть список →</div>
+                </div>
+            </a>
+            
+            <a href="summary.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Сводная таблица</div>
+                    <div class="card-description">
+                        Обзор себестоимости всех смесей, сравнение цен, экспорт данных и аналитические отчеты
+                    </div>
+                    <div class="btn btn-primary" style="width: 100%;">Показать отчеты →</div>
+                </div>
+            </a>
+            
+            <a href="currency.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon">💱</div>
+                    <div class="card-title">Курсы валют</div>
+                    <div class="card-description">
+                        Отслеживание изменения курсов валют в реальном времени. Автоматический пересчет стоимости импортных материалов
+                    </div>
+                    <div class="btn btn-primary" style="width: 100%;">Обновить курсы →</div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="mb-4">
+            <h2 class="text-center mb-3">📈 Статистика системы</h2>
+            <div class="grid grid-4">
+                <div class="stat-card">
+                    <div class="stat-label">Всего материалов</div>
+                    <div class="stat-number" id="total-materials">0</div>
+                    <div class="text-muted">В базе данных</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Сохранено рецептур</div>
+                    <div class="stat-number" id="total-recipes">0</div>
+                    <div class="text-muted">В вашей коллекции</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Импортные материалы</div>
+                    <div class="stat-number" id="imported-materials">0</div>
+                    <div class="text-muted">Из разных стран</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Категорий материалов</div>
+                    <div class="stat-number">8</div>
+                    <div class="text-muted">Различных типов</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3 class="text-center mb-2">🚀 Быстрый старт</h3>
+            <div class="grid grid-3">
+                <div class="text-center">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">1</div>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">Создайте рецепт</div>
+                    <div class="text-muted">Добавьте материалы с нужными пропорциями</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">2</div>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">Рассчитайте стоимость</div>
+                    <div class="text-muted">Система автоматически посчитает себестоимость</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">3</div>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">Сохраните и анализируйте</div>
+                    <div class="text-muted">Сравнивайте рецепты и оптимизируйте затраты</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ========== Управление темой ==========
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.themeIcon = this.themeToggle.querySelector('.theme-icon');
+                this.initTheme();
+            }
+            
+            initTheme() {
+                // Проверяем сохраненную тему
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                this.updateThemeIcon(savedTheme);
+                
+                // Обработчик переключения темы
+                this.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+            }
+            
+            toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                // Применяем новую тему
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Обновляем иконку
+                this.updateThemeIcon(newTheme);
+                
+                // Показываем уведомление
+                this.showNotification(`Тема изменена на ${newTheme === 'dark' ? 'тёмную 🌙' : 'светлую ☀️'}`, 'success');
+            }
+            
+            updateThemeIcon(theme) {
+                this.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+            
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                    setTimeout(() => notification.remove(), 400);
+                }, 3000);
+            }
+        }
+
+        // ========== Статистика ==========
+        function updateStatistics() {
+            const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+            const totalRecipes = recipes.length;
+            
+            let totalMaterials = 0;
+            let importedMaterials = 0;
+            
+            recipes.forEach(recipe => {
+                totalMaterials += recipe.materials.length;
+                recipe.materials.forEach(material => {
+                    if (material.isImported) {
+                        importedMaterials++;
+                    }
+                });
+            });
+            
+            // Если нет рецептов, показываем демо-данные
+            if (totalRecipes === 0) {
+                document.getElementById('total-materials').textContent = "35+";
+                document.getElementById('total-recipes').textContent = "0";
+                document.getElementById('imported-materials').textContent = "12";
+            } else {
+                document.getElementById('total-recipes').textContent = totalRecipes;
+                document.getElementById('total-materials').textContent = totalMaterials;
+                document.getElementById('imported-materials').textContent = importedMaterials;
+            }
+        }
+
+        // ========== Плавные переходы между страницами ==========
+        function initPageTransitions() {
+            const navLinks = document.querySelectorAll('.nav-link:not(.theme-toggle)');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.href && !this.classList.contains('active')) {
+                        e.preventDefault();
+                        
+                        // Добавляем анимацию выхода
+                        document.body.style.opacity = '0';
+                        document.body.style.transform = 'translateY(-20px)';
+                        document.body.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                        
+                        setTimeout(() => {
+                            window.location.href = this.href;
+                        }, 300);
+                    }
+                });
+            });
+            
+            // Анимация при загрузке страницы
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'translateY(0)';
+                document.body.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }, 100);
+        }
+
+        // ========== Инициализация ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализируем менеджер темы
+            window.themeManager = new ThemeManager();
+            
+            // Обновляем статистику
+            updateStatistics();
+            
+            // Инициализируем плавные переходы
+            initPageTransitions();
+            
+            // Проверяем, есть ли сохраненные рецепты
+            if (!localStorage.getItem('recipes')) {
+                localStorage.setItem('recipes', JSON.stringify([]));
+            }
+            
+            // Добавляем анимацию для статистики
+            setTimeout(() => {
+                const statNumbers = document.querySelectorAll('.stat-number');
+                statNumbers.forEach(stat => {
+                    stat.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                });
+            }, 500);
+        });
+
+        // Экспортируем функции для использования на других страницах
+        window.toggleTheme = () => window.themeManager.toggleTheme();
+        window.showNotification = window.themeManager?.showNotification || function() {};
+    </script>
+</body>
+</html>

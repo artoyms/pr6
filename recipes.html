@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Строительные смеси - Мои смеси</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="transition.css">
+    <style>
+        /* Переменные для светлой темы (по умолчанию) */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #93c5fd;
+            --secondary: #64748b;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        /* Темная тема */
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #94a3b8;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --border-light: #334155;
+            
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-link.active::before {
+            left: 0;
+            opacity: 0.15;
+        }
+
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover::before {
+            opacity: 0.1;
+        }
+
+        .theme-icon {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        [data-theme="dark"] .theme-icon {
+            transform: rotate(180deg);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .mb-2 { margin-bottom: 1.25rem; }
+        .mb-3 { margin-bottom: 2rem; }
+        .mb-4 { margin-bottom: 3rem; }
+        .mt-2 { margin-top: 1.25rem; }
+        .mt-3 { margin-top: 2rem; }
+        .mt-4 { margin-top: 3rem; }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success:hover {
+            background: var(--success);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-danger {
+            background: var(--gradient-danger);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .material-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .material-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .material-item:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .material-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .material-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .material-name {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .material-price {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--success);
+            transition: all 0.3s ease;
+        }
+
+        .material-price:hover {
+            color: var(--success-light);
+            transform: scale(1.05);
+        }
+
+        .material-details {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        /* Анимация уведомлений */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-success);
+            color: white;
+            border-radius: var(--radius-lg);
+            z-index: 10000;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xl);
+            font-weight: 600;
+            max-width: 350px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .notification.error {
+            background: var(--gradient-danger);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%) scale(0.9);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+                height: 64px;
+            }
+            
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            .flex-between {
+                flex-direction: column;
+                gap: 1.25rem;
+                align-items: stretch;
+            }
+            
+            .material-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .material-details {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .material-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Плавные переходы для всех цветовых изменений */
+        * {
+            transition: background-color 0.3s ease, 
+                        border-color 0.3s ease, 
+                        color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Стили для кнопки экспорта */
+        .export-recipes-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-success);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .export-recipes-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .export-recipes-btn:hover::before {
+            left: 100%;
+        }
+
+        .export-recipes-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+            background: var(--success);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">ГОРА ХРУСТАЛЬНАЯ</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="new-recipe.html" class="nav-link">Новая смесь</a>
+                <a href="recipes.html" class="nav-link active">Мои смеси</a>
+                <a href="summary.html" class="nav-link">Сводная</a>
+                <a href="currency.html" class="nav-link">Курсы валют</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="section-header">
+            <div>
+                <h1>📋 Мои строительные смеси</h1>
+                <p class="text-muted">Управление сохраненными рецептурами строительных смесей</p>
+            </div>
+            <div class="flex-center">
+                <a href="index.html" class="btn btn-outline btn-sm" 
+                   style="margin-right: 10px; padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                    ← Назад
+                </a>
+                <button class="export-recipes-btn" onclick="exportRecipesToTxt()">
+                    📥 Экспорт в TXT
+                </button>
+                <a href="new-recipe.html" class="btn btn-primary">+ Новая смесь</a>
+            </div>
+        </div>
+        
+        <div class="card" id="recipes-container">
+            <!-- Смеси будут загружены через JavaScript -->
+            <div class="empty-state">
+                <h3>📭 Пока нет сохраненных смесей</h3>
+                <p>Создайте свою первую строительную смесь</p>
+                <a href="new-recipe.html" class="btn btn-primary mt-3">✨ Создать смесь</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ========== Плавные переходы между страницами ==========
+        function initPageTransitions() {
+            const navLinks = document.querySelectorAll('.nav-link:not(.theme-toggle)');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.href && !this.classList.contains('active')) {
+                        e.preventDefault();
+                        
+                        // Добавляем анимацию выхода
+                        document.body.style.opacity = '0';
+                        document.body.style.transform = 'translateY(-20px)';
+                        document.body.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                        
+                        setTimeout(() => {
+                            window.location.href = this.href;
+                        }, 300);
+                    }
+                });
+            });
+            
+            // Анимация при загрузке страницы
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'translateY(0)';
+                document.body.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }, 100);
+        }
+
+        // ========== Управление темой ==========
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.themeIcon = this.themeToggle.querySelector('.theme-icon');
+                this.initTheme();
+            }
+            
+            initTheme() {
+                // Проверяем сохраненную тему
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                this.updateThemeIcon(savedTheme);
+                
+                // Обработчик переключения темы
+                this.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+            }
+            
+            toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                // Применяем новую тему
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Обновляем иконку
+                this.updateThemeIcon(newTheme);
+                
+                // Показываем уведомление
+                this.showNotification(`Тема изменена на ${newTheme === 'dark' ? 'тёмную 🌙' : 'светлую ☀️'}`, 'success');
+            }
+            
+            updateThemeIcon(theme) {
+                this.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+            
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                    setTimeout(() => notification.remove(), 400);
+                }, 3000);
+            }
+        }
+
+        // ========== Логика рецептов ==========
+        function loadRecipes() {
+            const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+            const container = document.getElementById('recipes-container');
+            
+            if (recipes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📭 Пока нет сохраненных смесей</h3>
+                        <p>Создайте свою первую строительную смесь</p>
+                        <a href="new-recipe.html" class="btn btn-primary mt-3">✨ Создать смесь</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Сортируем рецепты по дате создания (новые сверху)
+            recipes.sort((a, b) => b.id - a.id);
+            
+            container.innerHTML = recipes.map(recipe => `
+                <div class="material-item">
+                    <div class="material-header">
+                        <div class="material-name">${recipe.name}</div>
+                        <div class="material-price">${recipe.totalCost.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽</div>
+                    </div>
+                    <div class="material-details">
+                        <div>
+                            ${recipe.description || '📝 Без описания'} | 
+                            🧱 Материалов: ${recipe.materials.length} | 
+                            📅 Создано: ${recipe.createdDate}
+                        </div>
+                        <div class="material-actions">
+                            <button class="btn btn-primary btn-sm" onclick="viewRecipe(${recipe.id})">
+                                👁️ Просмотр
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteRecipe(${recipe.id})">
+                                🗑️ Удалить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewRecipe(recipeId) {
+            const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+            const recipe = recipes.find(r => r.id === recipeId);
+            
+            if (recipe) {
+                let materialsList = recipe.materials.map((material, index) => 
+                    `${index + 1}. ${material.name}: ${material.quantity} ${material.unit} × ${material.price} ₽ = ${material.total.toFixed(2)} ₽`
+                ).join('\n');
+                
+                alert(`🏗️ Рецепт: ${recipe.name}\n\n📝 Описание: ${recipe.description || 'Без описания'}\n\n🧱 Материалы:\n${materialsList}\n\n💰 Общая стоимость: ${recipe.totalCost.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽\n\n📅 Дата создания: ${recipe.createdDateTime}`);
+            }
+        }
+
+        function deleteRecipe(recipeId) {
+            if (confirm('Вы уверены, что хотите удалить эту смесь?')) {
+                const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+                const recipe = recipes.find(r => r.id === recipeId);
+                const recipeName = recipe ? recipe.name : 'Смесь';
+                
+                const updatedRecipes = recipes.filter(recipe => recipe.id !== recipeId);
+                localStorage.setItem('recipes', JSON.stringify(updatedRecipes));
+                loadRecipes();
+                
+                if (window.themeManager) {
+                    window.themeManager.showNotification(`🗑️ Смесь "${recipeName}" успешно удалена!`, 'success');
+                }
+            }
+        }
+
+        function exportRecipesToTxt() {
+            const recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+            
+            if (recipes.length === 0) {
+                if (window.themeManager) {
+                    window.themeManager.showNotification('❌ Нет данных для экспорта', 'error');
+                }
+                return;
+            }
+            
+            // Создаем содержимое TXT файла
+            let txtContent = '';
+            
+            // Заголовок документа
+            txtContent += '='.repeat(60) + '\n';
+            txtContent += 'ОТЧЕТ ПО СТРОИТЕЛЬНЫМ СМЕСЯМ\n';
+            txtContent += '='.repeat(60) + '\n';
+            txtContent += `Дата формирования: ${new Date().toLocaleString('ru-RU')}\n`;
+            txtContent += `Всего смесей: ${recipes.length}\n`;
+            txtContent += '='.repeat(60) + '\n\n';
+            
+            // Добавляем каждую смесь в формате
+            recipes.forEach((recipe, index) => {
+                txtContent += `СМЕСЬ ${index + 1}\n`;
+                txtContent += '─'.repeat(40) + '\n';
+                txtContent += `НАЗВАНИЕ: ${recipe.name}\n\n`;
+                txtContent += `ОПИСАНИЕ: ${recipe.description || 'Без описания'}\n\n`;
+                txtContent += 'МАТЕРИАЛЫ И СТОИМОСТЬ:\n';
+                txtContent += '─'.repeat(40) + '\n';
+                
+                recipe.materials.forEach((material, matIndex) => {
+                    txtContent += `${matIndex + 1}. ${material.name}\n`;
+                    txtContent += `   Количество: ${material.quantity} ${material.unit}\n`;
+                    txtContent += `   Цена за единицу: ${material.price} ₽\n`;
+                    txtContent += `   Общая стоимость: ${material.total.toFixed(2)} ₽\n`;
+                    txtContent += '\n';
+                });
+                
+                txtContent += '─'.repeat(40) + '\n';
+                txtContent += `ИТОГОВАЯ СТОИМОСТЬ СМЕСИ: ${recipe.totalCost.toFixed(2)} ₽\n\n`;
+                txtContent += `Дата создания: ${recipe.createdDate}\n`;
+                txtContent += `Количество материалов: ${recipe.materials.length}\n`;
+                txtContent += '\n' + '='.repeat(60) + '\n\n';
+            });
+            
+            // Добавляем итоговую статистику
+            txtContent += 'ИТОГОВАЯ СТАТИСТИКА\n';
+            txtContent += '─'.repeat(40) + '\n';
+            const totalCost = recipes.reduce((sum, recipe) => sum + recipe.totalCost, 0);
+            const avgCost = totalCost / recipes.length;
+            const totalMaterials = recipes.reduce((sum, recipe) => sum + recipe.materials.length, 0);
+            
+            txtContent += `Общая стоимость всех смесей: ${totalCost.toFixed(2)} ₽\n`;
+            txtContent += `Средняя стоимость смеси: ${avgCost.toFixed(2)} ₽\n`;
+            txtContent += `Общее количество материалов: ${totalMaterials}\n`;
+            txtContent += `Общее количество смесей: ${recipes.length}\n`;
+            txtContent += '─'.repeat(40) + '\n';
+            
+            // Создаем blob и скачиваем файл
+            const blob = new Blob(['\ufeff' + txtContent], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            const date = new Date().toISOString().split('T')[0];
+            const time = new Date().toTimeString().split(' ')[0].replace(/:/g, '-');
+            const filename = `мои_смеси_${date}_${time}.txt`;
+            
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            if (window.themeManager) {
+                window.themeManager.showNotification(`✅ ${recipes.length} смесей экспортировано в TXT`, 'success');
+            }
+        }
+
+        // ========== Инициализация ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализируем менеджер темы
+            window.themeManager = new ThemeManager();
+            
+            // Инициализируем плавные переходы
+            initPageTransitions();
+            
+            // Загружаем рецепты
+            loadRecipes();
+            
+            // Проверяем, есть ли сохраненные рецепты
+            if (!localStorage.getItem('recipes')) {
+                localStorage.setItem('recipes', JSON.stringify([]));
+            }
+        });
+
+        // Экспортируем функцию уведомлений
+        window.showNotification = (message, type) => {
+            if (window.themeManager) {
+                window.themeManager.showNotification(message, type);
+            }
+        };
+    </script>
+</body>
+</html>

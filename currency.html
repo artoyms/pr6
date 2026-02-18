@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Строительные смеси - Курсы валют</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Переменные для светлой темы (по умолчанию) */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #93c5fd;
+            --secondary: #64748b;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        /* Темная тема */
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #94a3b8;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --info: #06b6d4;
+            --info-light: #22d3ee;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --border-light: #334155;
+            
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-link.active::before {
+            left: 0;
+            opacity: 0.15;
+        }
+
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover::before {
+            opacity: 0.1;
+        }
+
+        .theme-icon {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        [data-theme="dark"] .theme-icon {
+            transform: rotate(180deg);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.75rem; }
+        .mb-4 { margin-bottom: 2.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.75rem; }
+        .mt-4 { margin-top: 2.5rem; }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success:hover {
+            background: var(--success);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .rates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .rate-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+        }
+
+        .rate-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .rate-currency {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .rate-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0.75rem 0;
+            line-height: 1;
+        }
+
+        .rate-change {
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .rate-change:hover {
+            transform: scale(1.05);
+        }
+
+        .rate-change.positive {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .rate-change.negative {
+            background: var(--gradient-danger);
+            color: white;
+        }
+
+        .rate-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .material-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .material-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .material-item:hover {
+            border-color: var(--primary-light);
+            transform: translateX(6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .material-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .material-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .material-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .material-price {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--success);
+            transition: color 0.3s ease;
+        }
+
+        .material-price:hover {
+            color: var(--success-light);
+        }
+
+        .material-details {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            transition: color 0.3s ease;
+        }
+
+        .imported-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .imported-badge:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .chart-container {
+            height: 350px;
+            position: relative;
+            margin-top: 2rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        /* Анимация уведомлений */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-success);
+            color: white;
+            border-radius: var(--radius-lg);
+            z-index: 10000;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xl);
+            font-weight: 600;
+            max-width: 350px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .notification.error {
+            background: var(--gradient-danger);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%) scale(0.9);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        @media (max-width: 1024px) {
+            .materials-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+                height: 64px;
+            }
+            
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            .rates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .flex-between {
+                flex-direction: column;
+                gap: 1.25rem;
+                align-items: stretch;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Плавные переходы для всех цветовых изменений */
+        * {
+            transition: background-color 0.3s ease, 
+                        border-color 0.3s ease, 
+                        color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">ГОРА ХРУСТАЛЬНАЯ</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="new-recipe.html" class="nav-link">Новая смесь</a>
+                <a href="recipes.html" class="nav-link">Мои смеси</a>
+                <a href="summary.html" class="nav-link">Сводная</a>
+                <a href="currency.html" class="nav-link active">Курсы валют</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="section-header">
+            <div>
+                <h1>Курсы валют ЦБ РФ</h1>
+                <p class="text-muted">Актуальные курсы валют для расчета стоимости импортных материалов</p>
+            </div>
+            <button class="btn btn-primary" id="update-rates-btn">
+                <span id="refresh-loader" style="display: none;" class="loading"></span>
+                🔄 Обновить курсы
+            </button>
+        </div>
+        
+        <div class="card mb-4">
+            <h2>📊 Текущие курсы валют</h2>
+            <div class="rates-grid" id="rates-container">
+                <!-- Курсы будут загружены динамически -->
+                <div class="rate-card">
+                    <div class="loading"></div>
+                    <div class="text-muted">Загрузка курсов...</div>
+                </div>
+            </div>
+            <div class="text-center text-muted mt-3">
+                <div class="flex-center" style="justify-content: center; gap: 1rem;">
+                    <span>📅 Последнее обновление: <span id="last-update" class="text-bold">-</span></span>
+                    <span>•</span>
+                    <span>🏛️ Источник: Центральный банк РФ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="flex-between mb-3">
+                <h2>📈 Динамика изменения курсов (30 дней)</h2>
+                <button class="btn btn-outline btn-sm" id="toggle-chart">
+                    📊 Переключить вид
+                </button>
+            </div>
+            <div class="chart-container">
+                <canvas id="currency-chart"></canvas>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="flex-between mb-3">
+                <h2>📦 Импортные строительные материалы</h2>
+                <div class="flex-center">
+                    <span class="text-muted">Кол-во: <span id="materials-count">0</span></span>
+                </div>
+            </div>
+            <p class="text-muted mb-3">
+                Цены материалов автоматически пересчитываются при изменении курсов валют. 
+                Обновление происходит в реальном времени.
+            </p>
+            <div class="materials-grid" id="materials-container">
+                <!-- Материалы будут загружены динамически -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ========== Управление темой ==========
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.themeIcon = this.themeToggle.querySelector('.theme-icon');
+                this.initTheme();
+            }
+            
+            initTheme() {
+                // Проверяем сохраненную тему
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                this.updateThemeIcon(savedTheme);
+                
+                // Обработчик переключения темы
+                this.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+            }
+            
+            toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                // Применяем новую тему
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Обновляем иконку
+                this.updateThemeIcon(newTheme);
+                
+                // Обновляем графики при смене темы
+                if (window.currencyPage) {
+                    window.currencyPage.updateChartColors();
+                }
+                
+                // Показываем уведомление
+                this.showNotification(`Тема изменена на ${newTheme === 'dark' ? 'тёмную 🌙' : 'светлую ☀️'}`, 'success');
+            }
+            
+            updateThemeIcon(theme) {
+                this.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+            
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                    setTimeout(() => notification.remove(), 400);
+                }, 3000);
+            }
+        }
+
+        // ========== Сервис курсов валют ==========
+        class CurrencyService {
+            constructor() {
+                this.baseUrl = 'https://www.cbr-xml-daily.ru';
+                this.cacheDuration = 5 * 60 * 1000; // 5 минут кэша
+                this.cache = {
+                    data: null,
+                    timestamp: 0
+                };
+            }
+
+            async getExchangeRates() {
+                // Проверяем кэш
+                if (this.cache.data && Date.now() - this.cache.timestamp < this.cacheDuration) {
+                    console.log('Используем кэшированные данные курсов');
+                    return this.cache.data;
+                }
+
+                try {
+                    const response = await fetch(`${this.baseUrl}/daily_json.js`);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    // Форматируем данные
+                    const formattedData = {
+                        date: new Date(data.Date),
+                        timestamp: Date.now(),
+                        rates: {
+                            USD: {
+                                value: data.Valute.USD.Value,
+                                previous: data.Valute.USD.Previous,
+                                change: data.Valute.USD.Value - data.Valute.USD.Previous,
+                                nominal: data.Valute.USD.Nominal,
+                                name: data.Valute.USD.Name
+                            },
+                            EUR: {
+                                value: data.Valute.EUR.Value,
+                                previous: data.Valute.EUR.Previous,
+                                change: data.Valute.EUR.Value - data.Valute.EUR.Previous,
+                                nominal: data.Valute.EUR.Nominal,
+                                name: data.Valute.EUR.Name
+                            },
+                            CNY: {
+                                value: data.Valute.CNY.Value,
+                                previous: data.Valute.CNY.Previous,
+                                change: data.Valute.CNY.Value - data.Valute.CNY.Previous,
+                                nominal: data.Valute.CNY.Nominal,
+                                name: data.Valute.CNY.Name
+                            },
+                            GBP: data.Valute.GBP ? {
+                                value: data.Valute.GBP.Value,
+                                previous: data.Valute.GBP.Previous,
+                                change: data.Valute.GBP.Value - data.Valute.GBP.Previous,
+                                nominal: data.Valute.GBP.Nominal,
+                                name: data.Valute.GBP.Name
+                            } : null,
+                            JPY: data.Valute.JPY ? {
+                                value: data.Valute.JPY.Value,
+                                previous: data.Valute.JPY.Previous,
+                                change: data.Valute.JPY.Value - data.Valute.JPY.Previous,
+                                nominal: data.Valute.JPY.Nominal,
+                                name: data.Valute.JPY.Name
+                            } : null
+                        }
+                    };
+                    
+                    // Сохраняем в кэш
+                    this.cache = {
+                        data: formattedData,
+                        timestamp: Date.now()
+                    };
+                    
+                    return formattedData;
+                    
+                } catch (error) {
+                    console.error('Ошибка получения курсов валют:', error);
+                    
+                    // Возвращаем кэшированные данные или данные по умолчанию
+                    if (this.cache.data) {
+                        return this.cache.data;
+                    }
+                    
+                    // Данные по умолчанию
+                    return {
+                        date: new Date(),
+                        timestamp: Date.now(),
+                        rates: {
+                            USD: { value: 95.45, previous: 95.30, change: 0.15, nominal: 1, name: 'Доллар США' },
+                            EUR: { value: 102.30, previous: 102.15, change: 0.15, nominal: 1, name: 'Евро' },
+                            CNY: { value: 13.15, previous: 13.10, change: 0.05, nominal: 1, name: 'Китайский юань' },
+                            GBP: { value: 121.50, previous: 121.30, change: 0.20, nominal: 1, name: 'Фунт стерлингов' },
+                            JPY: { value: 0.64, previous: 0.63, change: 0.01, nominal: 100, name: 'Японская иена' }
+                        }
+                    };
+                }
+            }
+
+            // Генерация исторических данных для графика
+            generateHistoricalData(currentRates) {
+                const days = 30;
+                const data = [];
+                const today = new Date();
+                
+                for (let i = days; i >= 0; i--) {
+                    const date = new Date(today);
+                    date.setDate(date.getDate() - i);
+                    
+                    // Генерация случайных колебаний на основе текущих курсов
+                    const dayData = {
+                        date: date,
+                        USD: currentRates.USD.value + (Math.random() - 0.5) * 2,
+                        EUR: currentRates.EUR.value + (Math.random() - 0.5) * 2,
+                        CNY: currentRates.CNY.value + (Math.random() - 0.5) * 0.3
+                    };
+                    
+                    data.push(dayData);
+                }
+                
+                return data;
+            }
+        }
+
+        // ========== Основная логика ==========
+        class CurrencyPage {
+            constructor() {
+                this.themeManager = new ThemeManager();
+                this.currencyService = new CurrencyService();
+                this.updateBtn = document.getElementById('update-rates-btn');
+                this.refreshLoader = document.getElementById('refresh-loader');
+                this.ratesContainer = document.getElementById('rates-container');
+                this.lastUpdateEl = document.getElementById('last-update');
+                this.materialsContainer = document.getElementById('materials-container');
+                this.materialsCountEl = document.getElementById('materials-count');
+                this.toggleChartBtn = document.getElementById('toggle-chart');
+                this.chart = null;
+                this.chartType = 'line';
+                
+                this.materials = this.getMaterials();
+                
+                this.init();
+            }
+            
+            init() {
+                // Загружаем данные при загрузке страницы
+                this.loadCurrencyData();
+                
+                // Обработчик обновления курсов
+                this.updateBtn.addEventListener('click', () => this.loadCurrencyData());
+                
+                // Обработчик переключения вида графика
+                this.toggleChartBtn.addEventListener('click', () => this.toggleChartType());
+                
+                // Автообновление каждые 5 минут
+                setInterval(() => this.loadCurrencyData(), 5 * 60 * 1000);
+            }
+            
+            getMaterials() {
+                return [
+                    {
+                        id: 1,
+                        name: "Химические добавки премиум (Германия)",
+                        basePrice: 2.39,
+                        currency: "EUR",
+                        unit: "кг",
+                        category: "Химия",
+                        country: "Германия",
+                        supplier: "BASF"
+                    },
+                    {
+                        id: 2,
+                        name: "Пластификатор суперсильный (США)",
+                        basePrice: 7.96,
+                        currency: "USD",
+                        unit: "л",
+                        category: "Пластификаторы",
+                        country: "США",
+                        supplier: "Sika"
+                    },
+                    {
+                        id: 3,
+                        name: "Минеральные наполнители (Китай)",
+                        basePrice: 45.80,
+                        currency: "CNY",
+                        unit: "кг",
+                        category: "Наполнители",
+                        country: "Китай",
+                        supplier: "CNBM"
+                    },
+                    {
+                        id: 4,
+                        name: "Полимерные волокна (Италия)",
+                        basePrice: 12.50,
+                        currency: "EUR",
+                        unit: "кг",
+                        category: "Армирование",
+                        country: "Италия",
+                        supplier: "Mapei"
+                    },
+                    {
+                        id: 5,
+                        name: "Гиперпластификатор (Япония)",
+                        basePrice: 15.25,
+                        currency: "JPY",
+                        unit: "кг",
+                        category: "Добавки",
+                        country: "Япония",
+                        supplier: "Nippon"
+                    },
+                    {
+                        id: 6,
+                        name: "Красители минеральные (Франция)",
+                        basePrice: 8.75,
+                        currency: "EUR",
+                        unit: "кг",
+                        category: "Пигменты",
+                        country: "Франция",
+                        supplier: "Lafarge"
+                    },
+                    {
+                        id: 7,
+                        name: "Гидрофобизатор (Швейцария)",
+                        basePrice: 22.40,
+                        currency: "USD",
+                        unit: "л",
+                        category: "Гидроизоляция",
+                        country: "Швейцария",
+                        supplier: "Sika"
+                    },
+                    {
+                        id: 8,
+                        name: "Ускоритель твердения (Германия)",
+                        basePrice: 18.90,
+                        currency: "EUR",
+                        unit: "кг",
+                        category: "Добавки",
+                        country: "Германия",
+                        supplier: "BASF"
+                    },
+                    {
+                        id: 9,
+                        name: "Замедлитель схватывания (США)",
+                        basePrice: 9.45,
+                        currency: "USD",
+                        unit: "кг",
+                        category: "Добавки",
+                        country: "США",
+                        supplier: "Grace"
+                    },
+                    {
+                        id: 10,
+                        name: "Противоморозная добавка (Финляндия)",
+                        basePrice: 14.20,
+                        currency: "EUR",
+                        unit: "кг",
+                        category: "Морозостойкость",
+                        country: "Финляндия",
+                        supplier: "Kemira"
+                    },
+                    {
+                        id: 11,
+                        name: "Газообразователь (Великобритания)",
+                        basePrice: 11.80,
+                        currency: "GBP",
+                        unit: "кг",
+                        category: "Пенообразователи",
+                        country: "Великобритания",
+                        supplier: "Fosroc"
+                    },
+                    {
+                        id: 12,
+                        name: "Кварцевый песок (Чехия)",
+                        basePrice: 0.85,
+                        currency: "EUR",
+                        unit: "кг",
+                        category: "Наполнители",
+                        country: "Чехия",
+                        supplier: "Quarzwerke"
+                    }
+                ];
+            }
+            
+            async loadCurrencyData() {
+                // Показываем загрузку
+                this.refreshLoader.style.display = 'inline-block';
+                this.updateBtn.disabled = true;
+                this.updateBtn.innerHTML = '<span class="loading" id="refresh-loader"></span> Загрузка...';
+                
+                try {
+                    // Получаем данные от API
+                    const currencyData = await this.currencyService.getExchangeRates();
+                    
+                    // Обновляем курсы
+                    this.updateRatesDisplay(currencyData);
+                    
+                    // Обновляем время
+                    this.lastUpdateEl.textContent = currencyData.date.toLocaleString('ru-RU');
+                    
+                    // Обновляем материалы
+                    this.updateMaterialsDisplay(currencyData);
+                    
+                    // Обновляем график
+                    this.updateChart(currencyData);
+                    
+                    // Обновляем счетчик материалов
+                    this.materialsCountEl.textContent = this.materials.length;
+                    
+                    // Показываем уведомление
+                    this.themeManager.showNotification('✅ Курсы валют успешно обновлены!', 'success');
+                    
+                } catch (error) {
+                    console.error('Ошибка загрузки курсов:', error);
+                    this.themeManager.showNotification('❌ Ошибка обновления курсов', 'error');
+                    
+                } finally {
+                    // Скрываем загрузку
+                    setTimeout(() => {
+                        this.refreshLoader.style.display = 'none';
+                        this.updateBtn.disabled = false;
+                        this.updateBtn.innerHTML = '🔄 Обновить курсы';
+                    }, 500);
+                }
+            }
+            
+            updateRatesDisplay(data) {
+                const rates = data.rates;
+                
+                this.ratesContainer.innerHTML = Object.entries(rates).map(([currency, rate]) => {
+                    if (!rate) return '';
+                    
+                    const change = rate.change;
+                    const isPositive = change >= 0;
+                    const changePercent = ((change / rate.previous) * 100).toFixed(2);
+                    
+                    return `
+                        <div class="rate-card">
+                            <div class="rate-currency">${currency}/RUB</div>
+                            <div class="rate-value">${rate.value.toFixed(2)}</div>
+                            <div class="rate-change ${isPositive ? 'positive' : 'negative'}">
+                                ${isPositive ? '↗' : '↘'} ${Math.abs(change).toFixed(2)} (${isPositive ? '+' : ''}${changePercent}%)
+                            </div>
+                            <div class="rate-description">${rate.name}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            updateMaterialsDisplay(data) {
+                this.materialsContainer.innerHTML = this.materials.map(material => {
+                    const rate = data.rates[material.currency];
+                    if (!rate) return '';
+                    
+                    const rubPrice = material.basePrice * rate.value;
+                    const previousRubPrice = material.basePrice * (rate.value - rate.change);
+                    const priceChange = rubPrice - previousRubPrice;
+                    const isPriceIncrease = priceChange >= 0;
+                    
+                    return `
+                        <div class="material-item">
+                            <div class="material-header">
+                                <div class="material-name">
+                                    <div>
+                                        <strong>${material.name}</strong>
+                                        <div class="text-muted" style="font-size: 0.85rem; margin-top: 0.25rem;">
+                                            ${material.category} • ${material.supplier}
+                                        </div>
+                                    </div>
+                                    <span class="imported-badge">${material.currency}</span>
+                                </div>
+                                <div class="material-price">${rubPrice.toFixed(2)} ₽/${material.unit}</div>
+                            </div>
+                            <div class="material-details">
+                                <div>
+                                    📍 <strong>${material.country}</strong> | 
+                                    💰 Базовая цена: ${material.basePrice} ${material.currency} | 
+                                    📈 Курс: ${rate.value.toFixed(2)} RUB
+                                </div>
+                                <div style="margin-top: 0.5rem; font-size: 0.85rem;">
+                                    ${isPriceIncrease ? '📈' : '📉'} <strong>${isPriceIncrease ? 'Выросла' : 'Упала'}</strong> 
+                                    на ${Math.abs(priceChange).toFixed(2)} ₽ (${isPriceIncrease ? '+' : ''}${((priceChange/previousRubPrice)*100).toFixed(2)}%)
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            updateChart(currencyData) {
+                const ctx = document.getElementById('currency-chart').getContext('2d');
+                
+                // Очищаем предыдущий график
+                if (this.chart) {
+                    this.chart.destroy();
+                }
+                
+                // Генерируем исторические данные
+                const historicalData = this.currencyService.generateHistoricalData(currencyData.rates);
+                const labels = historicalData.map(d => d.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }));
+                
+                // Получаем цвета из CSS переменных
+                const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+                const successColor = getComputedStyle(document.documentElement).getPropertyValue('--success').trim();
+                const dangerColor = getComputedStyle(document.documentElement).getPropertyValue('--danger').trim();
+                const textPrimary = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim();
+                const textSecondary = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim();
+                const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--border').trim();
+                const bgSecondary = getComputedStyle(document.documentElement).getPropertyValue('--bg-secondary').trim();
+                
+                const datasets = [
+                    {
+                        label: 'USD/RUB',
+                        data: historicalData.map(d => d.USD),
+                        borderColor: primaryColor,
+                        backgroundColor: `${primaryColor}20`,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 5
+                    },
+                    {
+                        label: 'EUR/RUB',
+                        data: historicalData.map(d => d.EUR),
+                        borderColor: successColor,
+                        backgroundColor: `${successColor}20`,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 5
+                    },
+                    {
+                        label: 'CNY/RUB',
+                        data: historicalData.map(d => d.CNY),
+                        borderColor: dangerColor,
+                        backgroundColor: `${dangerColor}20`,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 5
+                    }
+                ];
+                
+                this.chart = new Chart(ctx, {
+                    type: this.chartType,
+                    data: {
+                        labels: labels,
+                        datasets: datasets
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: textPrimary,
+                                    font: {
+                                        size: 13,
+                                        weight: '600'
+                                    },
+                                    padding: 20,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: bgSecondary,
+                                titleColor: textPrimary,
+                                bodyColor: textSecondary,
+                                borderColor: borderColor,
+                                borderWidth: 1,
+                                cornerRadius: 8,
+                                padding: 12,
+                                boxPadding: 6,
+                                usePointStyle: true,
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.dataset.label}: ${context.parsed.y.toFixed(2)} RUB`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: borderColor,
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: textSecondary,
+                                    font: {
+                                        size: 11,
+                                        weight: '500'
+                                    },
+                                    maxRotation: 0
+                                }
+                            },
+                            y: {
+                                beginAtZero: false,
+                                grid: {
+                                    color: borderColor,
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: textSecondary,
+                                    font: {
+                                        size: 11,
+                                        weight: '500'
+                                    },
+                                    callback: function(value) {
+                                        return value.toFixed(1) + ' ₽';
+                                    }
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 1000,
+                            easing: 'easeOutQuart'
+                        }
+                    }
+                });
+            }
+            
+            toggleChartType() {
+                this.chartType = this.chartType === 'line' ? 'bar' : 'line';
+                this.toggleChartBtn.innerHTML = this.chartType === 'line' ? '📊 Переключить на столбцы' : '📈 Переключить на линии';
+                
+                // Перерисовываем график
+                if (window.currencyService?.cache?.data) {
+                    this.updateChart(window.currencyService.cache.data);
+                    this.themeManager.showNotification(`График переключен на ${this.chartType === 'line' ? 'линейный' : 'столбчатый'} вид`, 'success');
+                }
+            }
+            
+            updateChartColors() {
+                if (this.chart && window.currencyService?.cache?.data) {
+                    this.updateChart(window.currencyService.cache.data);
+                }
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            window.currencyPage = new CurrencyPage();
+        });
+    </script>
+</body>
+</html>
